@@ -1,0 +1,2604 @@
+{
+  "schema": "crypto-craft/stock-single-costs/v1",
+  "scope": "One native ordinary IBC+PFM order, original D application Error and stock refund, then A-to-T payment and return ACK.",
+  "setupScope": "Classic 07 client/connection/channel setup and bootstrap of the original source voucher.",
+  "serviceScope": "From A original PFM send through A confirmation of the T delivery ACK, including client updates.",
+  "gasScope": "Native SDK gas per physical domain. No cross-domain gas sum or additional EVM component.",
+  "feeScope": "Signed fees decoded from original SDK TxRaw. Confirmed fee debit is based on matching execution events; null is unknown.",
+  "orderCount": 1,
+  "domainTotals": [
+    {
+      "phase": "service",
+      "domain": "A",
+      "chain": "A-0",
+      "sdkGasUnit": "A-0 native SDK gas",
+      "sdkTransactions": 5,
+      "sdkGasUsed": "471673",
+      "gasWantedFromResult": "20000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 6869,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "service",
+      "domain": "B",
+      "chain": "B-0",
+      "sdkGasUnit": "B-0 native SDK gas",
+      "sdkTransactions": 2,
+      "sdkGasUsed": "359368",
+      "gasWantedFromResult": "8000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 5558,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "service",
+      "domain": "C",
+      "chain": "C-0",
+      "sdkGasUnit": "C-0 native SDK gas",
+      "sdkTransactions": 2,
+      "sdkGasUsed": "423765",
+      "gasWantedFromResult": "8000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 5209,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "service",
+      "domain": "D",
+      "chain": "D-0",
+      "sdkGasUnit": "D-0 native SDK gas",
+      "sdkTransactions": 1,
+      "sdkGasUsed": "119719",
+      "gasWantedFromResult": "4000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 2205,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "service",
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "sdkGasUnit": "eos-integrated-64-1 native SDK gas",
+      "sdkTransactions": 2,
+      "sdkGasUsed": "315769",
+      "gasWantedFromResult": "8000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 3166,
+      "signedFeeCoins": {
+        "atest": "2000000000000000000"
+      },
+      "confirmedDebitedFeeCoins": {
+        "atest": "2000000000000000000"
+      },
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "setup",
+      "domain": "A",
+      "chain": "A-0",
+      "sdkGasUnit": "A-0 native SDK gas",
+      "sdkTransactions": 18,
+      "sdkGasUsed": "1423917",
+      "gasWantedFromResult": "72000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 22272,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "setup",
+      "domain": "B",
+      "chain": "B-0",
+      "sdkGasUnit": "B-0 native SDK gas",
+      "sdkTransactions": 23,
+      "sdkGasUsed": "1769282",
+      "gasWantedFromResult": "92000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 29179,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "setup",
+      "domain": "C",
+      "chain": "C-0",
+      "sdkGasUnit": "C-0 native SDK gas",
+      "sdkTransactions": 22,
+      "sdkGasUsed": "1672264",
+      "gasWantedFromResult": "88000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 29553,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "setup",
+      "domain": "D",
+      "chain": "D-0",
+      "sdkGasUnit": "D-0 native SDK gas",
+      "sdkTransactions": 9,
+      "sdkGasUsed": "665177",
+      "gasWantedFromResult": "36000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 11116,
+      "signedFeeCoins": {},
+      "confirmedDebitedFeeCoins": {},
+      "sdkTransactionsWithUnverifiedDebits": 0
+    },
+    {
+      "phase": "setup",
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "sdkGasUnit": "eos-integrated-64-1 native SDK gas",
+      "sdkTransactions": 9,
+      "sdkGasUsed": "1016633",
+      "gasWantedFromResult": "36000000",
+      "missingGasWantedResults": 0,
+      "signedTxBytes": 12370,
+      "signedFeeCoins": {
+        "atest": "9000000000000000000"
+      },
+      "confirmedDebitedFeeCoins": {
+        "atest": "9000000000000000000"
+      },
+      "sdkTransactionsWithUnverifiedDebits": 0
+    }
+  ],
+  "transactions": [
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "2",
+      "txHash": "1693ccfa3539469876253f639da7b9522bbbb936e19a01799a75ef5f5fd33c54",
+      "signedTxBytes": 625,
+      "sdkGasUsed": "68065",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "5",
+      "txHash": "8a94ebc980bb8b2f90c5fa0f2264c63fab4813770f29fd30b9ee93ed6dffd007",
+      "signedTxBytes": 311,
+      "sdkGasUsed": "49549",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "8",
+      "txHash": "a9ecdbb93f7b6fe1bdf436dc2d72b488f676fe8ea10dff691cb7df4c158fac43",
+      "signedTxBytes": 1977,
+      "sdkGasUsed": "85733",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "9",
+      "txHash": "24bf5682d2fed85eefe8489c6ef8c78e0bcc729647127b0c0ec292dc89f796d7",
+      "signedTxBytes": 2430,
+      "sdkGasUsed": "63855",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "12",
+      "txHash": "8a0257354cda4678bf28823f76fe3143f2d0b706fa5157c591ce61cc1b182d7e",
+      "signedTxBytes": 1907,
+      "sdkGasUsed": "85189",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "13",
+      "txHash": "78940980f1da49a63acba7082fc01cfd280a590f4b802693b4769108dd3387bc",
+      "signedTxBytes": 346,
+      "sdkGasUsed": "94736",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "16",
+      "txHash": "93009f0bb11988341e8f705a09f2fec403839a0bc0f91e73b5cfe55372651abb",
+      "signedTxBytes": 1958,
+      "sdkGasUsed": "85711",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "17",
+      "txHash": "71fb47d3f8659f41a3f103414202d017a463741a6dfb4936179adbdecc63ade1",
+      "signedTxBytes": 949,
+      "sdkGasUsed": "56846",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "20",
+      "txHash": "1ad6d433b9e325f0c44ff0517e098f0097af77299801b6e38b11a9c056792899",
+      "signedTxBytes": 1900,
+      "sdkGasUsed": "85131",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "seed original source voucher",
+      "height": "22",
+      "txHash": "a38af23e8522831d9c8a00855a9712260f5de4d70054d3562093f133e03d499c",
+      "signedTxBytes": 2979,
+      "sdkGasUsed": "191210",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgRecvPacket"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "create evmd client",
+      "height": "25",
+      "txHash": "5bafa308ae20df4794f6bbea5478f7aa19113db19c75020169ffba2f3bdf3a2c",
+      "signedTxBytes": 660,
+      "sdkGasUsed": "69417",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "classic connection init",
+      "height": "28",
+      "txHash": "d17a71d971f08ecc82f5a60635e93429f189774e84a2efb38aa463549d467b87",
+      "signedTxBytes": 377,
+      "sdkGasUsed": "50335",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup classic target client update",
+      "height": "31",
+      "txHash": "4ba48a4247a8e9f6fa463872c82e0561aec80362dd8e08c10dd38d8b13d0aaf2",
+      "signedTxBytes": 1189,
+      "sdkGasUsed": "78963",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "classic connection ack",
+      "height": "32",
+      "txHash": "ae60f3968fb3de4e90441315181e75d48e2f696911ddd1023a5b884b59e1f530",
+      "signedTxBytes": 989,
+      "sdkGasUsed": "49523",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "classic channel init",
+      "height": "35",
+      "txHash": "0814c69b0aa24871bda557ea2d203aafbc925e69a41452ca6fbdedb61b058023",
+      "signedTxBytes": 349,
+      "sdkGasUsed": "94832",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup classic target client update",
+      "height": "39",
+      "txHash": "4cc2ae7c962efe7589e2e688670c68042d17ba9f9af5da11bb00846f0e860ee7",
+      "signedTxBytes": 1197,
+      "sdkGasUsed": "79052",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "classic channel ack",
+      "height": "40",
+      "txHash": "1d5d42d82c1a9527bcd6a3478010532f2a921f2700b94f65a173c8859bc1d66c",
+      "signedTxBytes": 913,
+      "sdkGasUsed": "56558",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "setup",
+      "action": "setup classic target client update",
+      "height": "43",
+      "txHash": "8d78aa951a50c45e07089b9ca28a4a6818a5945807ee6ad85b283a4e80c7dd7a",
+      "signedTxBytes": 1216,
+      "sdkGasUsed": "79212",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "service",
+      "action": "original A order",
+      "height": "44",
+      "txHash": "10d14ae2b966c9d3d87516861cab5f8c09352f41d5f696e41209af677100296b",
+      "signedTxBytes": 710,
+      "sdkGasUsed": "87785",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.applications.transfer.v1.MsgTransfer"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos13gnxd26hj4drfa20gltjnka6z299chkqp6ttx4",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "service",
+      "action": "A original Error ACK refund",
+      "height": "49",
+      "txHash": "1ef95a1c37a7dab9bbd83aeb2f1f4981e159d5cf3ae516eb948e2d101e814efe",
+      "signedTxBytes": 3353,
+      "sdkGasUsed": "152159",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgAcknowledgement"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "service",
+      "action": "A stock post-refund delivery",
+      "height": "52",
+      "txHash": "e8666ac7f556c1dc69a6acfcdb024cef78c8a88336dba11cc2d0a49d6642a77e",
+      "signedTxBytes": 433,
+      "sdkGasUsed": "95234",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.applications.transfer.v1.MsgTransfer"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos13gnxd26hj4drfa20gltjnka6z299chkqp6ttx4",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "service",
+      "action": "A target delivery ACK",
+      "height": "55",
+      "txHash": "666334e92df924349f769456d18272437cccb99e1a7db3fd50cddc1e6a4cf52e",
+      "signedTxBytes": 1181,
+      "sdkGasUsed": "78883",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "A",
+      "chain": "A-0",
+      "phase": "service",
+      "action": "A target delivery ACK",
+      "height": "56",
+      "txHash": "29651e9993da13b9f278ca1932370c8fb49c7bd4e94e84209e3e61d1926f08b8",
+      "signedTxBytes": 1192,
+      "sdkGasUsed": "57612",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgAcknowledgement"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1zq2naj2lhxu502jdtp4s3567a8lulq7nnr8d34",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "4",
+      "txHash": "2bdbb017b2c2a8e9d2c268c49bc4e4add98f5a61a46abbb78bd677b047e2787a",
+      "signedTxBytes": 572,
+      "sdkGasUsed": "67535",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "6",
+      "txHash": "c4ea1f920e8b29a648197c7b826972437f22bf0d5a8894c830651d9f65938a69",
+      "signedTxBytes": 2015,
+      "sdkGasUsed": "86113",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "7",
+      "txHash": "18b4acba11697463632899d8cb1ef8c04e0cb81cb9316aa00a1b745f20d4d95d",
+      "signedTxBytes": 2393,
+      "sdkGasUsed": "72320",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "10",
+      "txHash": "5d4ed81ebd529ba5d432cb79e1d454647447b2e2270ea17019eae203cbfdc650",
+      "signedTxBytes": 1957,
+      "sdkGasUsed": "85689",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "11",
+      "txHash": "3a0b9be71a8f027bc758c26456c209872050f5400395af8acd3ef796391a2250",
+      "signedTxBytes": 937,
+      "sdkGasUsed": "48973",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "14",
+      "txHash": "4fd3ce59e3dde31d13e777fae32627c30810db09e9a7da669fe0a68504644965",
+      "signedTxBytes": 1964,
+      "sdkGasUsed": "85771",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "15",
+      "txHash": "3bf8e28b6cb8860b039302bd40c318eda35f21f969b954dbdb137af43ec6b8f9",
+      "signedTxBytes": 961,
+      "sdkGasUsed": "102750",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "18",
+      "txHash": "3d97a3a2509e099c16da4b32cb1dceaddfa528b1b4ac127316a1149e447071fb",
+      "signedTxBytes": 1970,
+      "sdkGasUsed": "85831",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 0",
+      "height": "19",
+      "txHash": "6ab858a10778323dec03f1ac01da94bfa0a272e3f982ad8b31bf2a6ec776d805",
+      "signedTxBytes": 968,
+      "sdkGasUsed": "56102",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "22",
+      "txHash": "238743947cb01266f526c7eadcbe473abfc17eddc2f31d6128d82157d0b4532c",
+      "signedTxBytes": 636,
+      "sdkGasUsed": "68241",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "25",
+      "txHash": "650c7a80871cc8efae4c8951bcf1c84321ddf6ebb9bf56fd9d7eb33de7957898",
+      "signedTxBytes": 392,
+      "sdkGasUsed": "50359",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "28",
+      "txHash": "0dd6168ba5b95303d1bd55155b32128c8b40ab253e8b49e207a6640ed201d783",
+      "signedTxBytes": 1191,
+      "sdkGasUsed": "77903",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "29",
+      "txHash": "4ccd6cc361042be77b109faf95bb924ab661e378e99db8dd79851d76e2130404",
+      "signedTxBytes": 2432,
+      "sdkGasUsed": "63875",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "32",
+      "txHash": "72e46048681b8c9f62dccbb1b4395c1274faa2784563bbb6dce8bbffcc034b16",
+      "signedTxBytes": 1229,
+      "sdkGasUsed": "78409",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "33",
+      "txHash": "c57184332be8701fa9f584a841f17c39cc9a106eef168930b82418c5ddd889ac",
+      "signedTxBytes": 354,
+      "sdkGasUsed": "94816",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "36",
+      "txHash": "04f9a67a9d10e7dca41fd256c6a683da74114a96a5ad27a49105b96f226b4ac4",
+      "signedTxBytes": 1172,
+      "sdkGasUsed": "77851",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "37",
+      "txHash": "bafd28ca36f4d3c8a0d05cb72626b43286ace8e077341bb63e375dada274affa",
+      "signedTxBytes": 973,
+      "sdkGasUsed": "57086",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "40",
+      "txHash": "86fdfd3e88b615889014083c1270cea48c8783bacadba4aa128a15b1db41856a",
+      "signedTxBytes": 1158,
+      "sdkGasUsed": "77711",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "41",
+      "txHash": "2ec4957e8f7d4b992493ac46ca4e80e0d37f1ac11b022e26950e2ae8178133b5",
+      "signedTxBytes": 327,
+      "sdkGasUsed": "94546",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "44",
+      "txHash": "1166e0627c4a09018a2f17e0e1f97b7765084a6fcdf23e5799de1307abb5e4a5",
+      "signedTxBytes": 1251,
+      "sdkGasUsed": "78641",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "45",
+      "txHash": "478fbd34e9d2273bac84a522893139b8b473d3264db740843990c1a364fa1979",
+      "signedTxBytes": 995,
+      "sdkGasUsed": "57306",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "seed original source voucher",
+      "height": "48",
+      "txHash": "13d140abd283f39cad981813b1c988c930eb5bd83b6030341832f6bd3dd5d008",
+      "signedTxBytes": 434,
+      "sdkGasUsed": "87665",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.applications.transfer.v1.MsgTransfer"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos14qhfm2svtcagwlnwg7tznm84gz3qgzzlw902sl",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "setup",
+      "action": "seed original source voucher",
+      "height": "51",
+      "txHash": "9132ff6b41fed658ab82d6cc6cbd1a7a050d03d22455e947a3a15aa13f73f256",
+      "signedTxBytes": 2898,
+      "sdkGasUsed": "113789",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgAcknowledgement"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "service",
+      "action": "B original PFM forward",
+      "height": "53",
+      "txHash": "3f63ee2258f2bdf4d9cfa15633c8631e2d08dd0dfca65cecc21e9f43c41f874d",
+      "signedTxBytes": 3224,
+      "sdkGasUsed": "224686",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgRecvPacket"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "B",
+      "chain": "B-0",
+      "phase": "service",
+      "action": "resume B original Error ACK",
+      "height": "58",
+      "txHash": "ed9b9d7ebde4ba541d0060b4de0746d99f80e19d1c4cb0aa16f27e8a97f7d1fb",
+      "signedTxBytes": 2334,
+      "sdkGasUsed": "134682",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgAcknowledgement"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1fgz7rzw3yzncx8s7ajl3ax5a892ca59v9tmj6m",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "5",
+      "txHash": "5ebba4cbb1790a20cf1224b7ec51351afed82fc46ab07dae28cb1981c0befb25",
+      "signedTxBytes": 558,
+      "sdkGasUsed": "67518",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "7",
+      "txHash": "22f62ca5b93f829105de6c2ecb6c15f3361dc1cf470484c24a5b99420bc115dc",
+      "signedTxBytes": 1928,
+      "sdkGasUsed": "85387",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "8",
+      "txHash": "20382fa7266c76f6b25a51c6ebd5653904181b80e3dfdd77a0b35ecf3121a9ee",
+      "signedTxBytes": 2694,
+      "sdkGasUsed": "75336",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "11",
+      "txHash": "eadfa6dd908848fa29584291bc5199427daeee601f835086b030f13970b44716",
+      "signedTxBytes": 1999,
+      "sdkGasUsed": "86127",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "12",
+      "txHash": "af62f0bf45ff5313c43b1e03e2edd15eff469227d8244a26e604e388960ca964",
+      "signedTxBytes": 925,
+      "sdkGasUsed": "48853",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "15",
+      "txHash": "d361c8e117fb5ec26ef374ec4f18362eba15a319d5470a091c59f306556577c0",
+      "signedTxBytes": 1961,
+      "sdkGasUsed": "85747",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "16",
+      "txHash": "03acc3367442bf6b4e1f36fa9bf6737f35a40e681a64cfc9c303f3875a67133f",
+      "signedTxBytes": 993,
+      "sdkGasUsed": "103070",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "19",
+      "txHash": "b6411dbbb0d8a54c3d6d87b54b243b1d47f8beb603e99bd087c5420afa1f7580",
+      "signedTxBytes": 2003,
+      "sdkGasUsed": "86167",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 1",
+      "height": "20",
+      "txHash": "7b9fe3261be9e818829f78ce4aceae76773f40432827ce9e6bbd65cae0b697d4",
+      "signedTxBytes": 900,
+      "sdkGasUsed": "55422",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "23",
+      "txHash": "aa00916206b49095b06b3a42ae3c123a62b40b803fc357c96f1071c885e08fa6",
+      "signedTxBytes": 1994,
+      "sdkGasUsed": "86077",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "24",
+      "txHash": "d75cd5ec1f4a2c75b8d8a6dae54f8a0fbc433e8407d96258fc7c9d6c0a506e8b",
+      "signedTxBytes": 1098,
+      "sdkGasUsed": "104120",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "27",
+      "txHash": "2345ea3eb28a57925ae21defb2f65b5a62c7ef2dd6c698c9b9a209e81fdac9ba",
+      "signedTxBytes": 1973,
+      "sdkGasUsed": "85867",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup spare channel",
+      "height": "28",
+      "txHash": "95a07baf2730ff2bfc1b2431d6d67b45a48989a6e90d0458aa11d04efd0dbf0f",
+      "signedTxBytes": 1010,
+      "sdkGasUsed": "56522",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "30",
+      "txHash": "47741a5335a5ebfbc1ff1f7b87b08b0b0410f84de9cc44ab803436a2f6bd9518",
+      "signedTxBytes": 580,
+      "sdkGasUsed": "67681",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "33",
+      "txHash": "5db3d716d2441fbab2415a2394d35d6effa760928517e78ab8517428d8db1c81",
+      "signedTxBytes": 352,
+      "sdkGasUsed": "49959",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "36",
+      "txHash": "841120ac7154d3b12c99f250638fa72b7c6b8b49072f320dae95f2be49c6bf2d",
+      "signedTxBytes": 1172,
+      "sdkGasUsed": "77713",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "37",
+      "txHash": "fedff50df02d9a184038f08474476c57b88c01cbb49dc2ab7aacb88f23b9a0db",
+      "signedTxBytes": 2484,
+      "sdkGasUsed": "64395",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "40",
+      "txHash": "d1396dc72f308070c6447c5652f2c6e298b15bb5a927e90e21aaeb6fe78e95c2",
+      "signedTxBytes": 1158,
+      "sdkGasUsed": "77699",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "41",
+      "txHash": "44cbfbeb75ffe8b8f8c4f2998a868b01a5ea690b42717808565dc9654e7937f0",
+      "signedTxBytes": 327,
+      "sdkGasUsed": "94546",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenInit"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "44",
+      "txHash": "fb651f39cc601aecced0bda6eefad0187beceb7250b0753814b578190a806a4e",
+      "signedTxBytes": 1251,
+      "sdkGasUsed": "78641",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "45",
+      "txHash": "73d52cee99ead351275cc14a3ee8b2ea9ecd234e0f0987f4c6c7cc84971b75ff",
+      "signedTxBytes": 952,
+      "sdkGasUsed": "56876",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenAck"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "48",
+      "txHash": "5b0982f8b89e7e8a39ff0f1f7893a1221a517af43a9d6b7cf6a93e2a05750a2f",
+      "signedTxBytes": 1241,
+      "sdkGasUsed": "78541",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "service",
+      "action": "C original PFM forward",
+      "height": "50",
+      "txHash": "e0128d3ad9435f43574bac61d4dfa5e8fb10054dcb42f37b9a94d2f8a5c7a7e8",
+      "signedTxBytes": 3040,
+      "sdkGasUsed": "275063",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgRecvPacket"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "C",
+      "chain": "C-0",
+      "phase": "service",
+      "action": "resume C original Error ACK",
+      "height": "55",
+      "txHash": "5b51cb5ec792d4bdf05508d321f8930a68a769317c32fd70b30e35ecae8a5ab2",
+      "signedTxBytes": 2169,
+      "sdkGasUsed": "148702",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgAcknowledgement"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos10tkrmgq0mkyld0rpze97kt8z6dutfrjduchfhj",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "5",
+      "txHash": "037c68f3f9d4ad94eb89968425f54014511422d4523541863bd440f14e2fdfa0",
+      "signedTxBytes": 558,
+      "sdkGasUsed": "67518",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "7",
+      "txHash": "2d2fbcbd5361e7b2be1ca405a9c6020f167322e23839213952ec66a8c88ab1ea",
+      "signedTxBytes": 1161,
+      "sdkGasUsed": "77717",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "8",
+      "txHash": "3c07c7891918168f1da49a42f328b9bde1d9c9a8e285ced80906b556eef3a96d",
+      "signedTxBytes": 2739,
+      "sdkGasUsed": "75786",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "11",
+      "txHash": "495bad41f465aaa468d59ffe99df9dbf4bc356dd6b7220a4a2bf420ce12a4e3c",
+      "signedTxBytes": 1232,
+      "sdkGasUsed": "78457",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "12",
+      "txHash": "555a73bcb81d75b79dc7108e18c596eb080d8e8460ada05ab61b9ec806b9dd11",
+      "signedTxBytes": 970,
+      "sdkGasUsed": "49303",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "15",
+      "txHash": "643751ec495aadd95bb1f5556e955d2890b150af78a341fd9c525daad8a6d8ed",
+      "signedTxBytes": 1194,
+      "sdkGasUsed": "78077",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "16",
+      "txHash": "2613b0ae417dff6597e5dff8a635f32f24349dd08063e8ec9b1d2e4c36fdfe50",
+      "signedTxBytes": 1037,
+      "sdkGasUsed": "103510",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "19",
+      "txHash": "bcbdb3981e67658e3e3b2f28cf24f2e85e8d4d07c097e44f8ceebd55dd39d0ff",
+      "signedTxBytes": 1236,
+      "sdkGasUsed": "78497",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "setup",
+      "action": "setup stock route 2",
+      "height": "20",
+      "txHash": "d2deaaf62b0a4d640395ed87c6010f3043639affabea6a697da32e41a1628648",
+      "signedTxBytes": 989,
+      "sdkGasUsed": "56312",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "D",
+      "chain": "D-0",
+      "phase": "service",
+      "action": "D normal application Error",
+      "height": "23",
+      "txHash": "c26ad05e9f7da52dce83b90b40f949a71e010d5996257713d78f8dcec045bb4d",
+      "signedTxBytes": 2205,
+      "sdkGasUsed": "119719",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient",
+        "/ibc.core.channel.v1.MsgRecvPacket"
+      ],
+      "observedFeeDebit": {
+        "coins": [],
+        "payer": "cosmos1pykwnkpk3wg90znycwr3nw9wj489fs6fx4gg73",
+        "basis": "on-chain tx event with an empty fee and empty signed fee"
+      },
+      "receiptSource": "stock-native.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "create-source-client",
+      "height": "1276",
+      "txHash": "54160babb0619e6ec1e65ba8ecc259fd193e1753210270bb76c00bb382949c45",
+      "signedTxBytes": 592,
+      "sdkGasUsed": "112095",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgCreateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "update-source-client",
+      "height": "1288",
+      "txHash": "3fc7a8013f7704bd24ac714a25c419091714dca3c6dc8827c2ad8144686f863b",
+      "signedTxBytes": 1971,
+      "sdkGasUsed": "130229",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "connection-try",
+      "height": "1300",
+      "txHash": "9815a3e8234785aec9c0f36f3dbc879b1e617d0b90eb8e114c6bd23d57d8bfbf",
+      "signedTxBytes": 1007,
+      "sdkGasUsed": "98534",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "update-source-client",
+      "height": "1313",
+      "txHash": "58d6f4d858094ff5acc9ea983d9cbbd972b4c739f2f97176426156c93d21e76f",
+      "signedTxBytes": 1962,
+      "sdkGasUsed": "130148",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "connection-confirm",
+      "height": "1325",
+      "txHash": "5db696b20c2cfbbc12a43fc6aecabc3007189937787189e1c8433e5bbef290dc",
+      "signedTxBytes": 943,
+      "sdkGasUsed": "89101",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.connection.v1.MsgConnectionOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "update-source-client",
+      "height": "1338",
+      "txHash": "3e7c23160a98da034c817a08b404fe67a02b3423f21667e1f9e3a9fdf34a3da4",
+      "signedTxBytes": 1962,
+      "sdkGasUsed": "130148",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "channel-try",
+      "height": "1351",
+      "txHash": "cfdea200a43bcd98968dcc554d8aff333b55707d3d1c2e6cd48613844557eea8",
+      "signedTxBytes": 1003,
+      "sdkGasUsed": "105059",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenTry"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "update-source-client",
+      "height": "1363",
+      "txHash": "64eb253336cbeb4f277fddf855af9942e463760f8fd84b3d20f8606b2b625fe8",
+      "signedTxBytes": 1962,
+      "sdkGasUsed": "130148",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "setup",
+      "action": "channel-confirm",
+      "height": "1375",
+      "txHash": "2573c3aa02fe5dac9caca7d4e5512003fa4feb8897bd49f373d05a7135d15f84",
+      "signedTxBytes": 968,
+      "sdkGasUsed": "91171",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgChannelOpenConfirm"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "service",
+      "action": "update-source-client",
+      "height": "1397",
+      "txHash": "c37fa8b87717e328352351935f7b3b77fd8e00c595433b91e4698da923cc8bc9",
+      "signedTxBytes": 1962,
+      "sdkGasUsed": "130148",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.client.v1.MsgUpdateClient"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    },
+    {
+      "domain": "T",
+      "chain": "eos-integrated-64-1",
+      "phase": "service",
+      "action": "stock-original-delivery-0",
+      "height": "1409",
+      "txHash": "e8f826c01f3512256d67a0c515a81aa35a8690b9d0e26ba8b87a07d79bdaa894",
+      "signedTxBytes": 1204,
+      "sdkGasUsed": "185621",
+      "sdkGasWanted": "4000000",
+      "sdkCode": 0,
+      "signedFeeCoins": [
+        {
+          "denom": "atest",
+          "amount": "1000000000000000000"
+        }
+      ],
+      "signedGasLimit": "4000000",
+      "explicitFeePayer": null,
+      "feeGranter": null,
+      "messageTypes": [
+        "/ibc.core.channel.v1.MsgRecvPacket"
+      ],
+      "observedFeeDebit": {
+        "coins": [
+          {
+            "denom": "atest",
+            "amount": "1000000000000000000"
+          }
+        ],
+        "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz",
+        "basis": "on-chain tx fee and matching bank coin_spent events"
+      },
+      "receiptSource": "target-native-journal.json"
+    }
+  ]
+}

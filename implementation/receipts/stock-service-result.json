@@ -1,0 +1,183 @@
+{
+  "amountPerOriginal": "1",
+  "callbackErrors": [
+    "eyJlcnJvciI6IkFCQ0kgY29kZTogMTogZXJyb3IgaGFuZGxpbmcgcGFja2V0OiBzZWUgZXZlbnRzIGZvciBkZXRhaWxzIn0=",
+    "eyJlcnJvciI6IkFCQ0kgY29kZTogMTogZXJyb3IgaGFuZGxpbmcgcGFja2V0OiBzZWUgZXZlbnRzIGZvciBkZXRhaWxzIn0="
+  ],
+  "count": 1,
+  "finalBalances": [
+    {
+      "balance": {
+        "denom": "ibc/1D31AE00C2C6994C7BBA5E402F0DFEEBF77777A46D91E812C83B3C0180679C60",
+        "amount": "1"
+      },
+      "nativeQuery": {
+        "balance": {
+          "denom": "ibc/1D31AE00C2C6994C7BBA5E402F0DFEEBF77777A46D91E812C83B3C0180679C60",
+          "amount": "1"
+        }
+      },
+      "recipient": "cosmos138kdm296ddre6e93m0em80pzvaqf2sgtwn804d"
+    }
+  ],
+  "identity": {
+    "originChain": "B-0",
+    "originHolder": "cosmos14qhfm2svtcagwlnwg7tznm84gz3qgzzlw902sl",
+    "sourceChain": "A-0",
+    "sourceHolder": "cosmos13gnxd26hj4drfa20gltjnka6z299chkqp6ttx4",
+    "sourceTrace": "transfer/channel-0/ucoin",
+    "sourceDenom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+    "targetChain": "eos-integrated-64-1",
+    "targetRecipient": "0x89ecdda8ba6b479d64b1dbf3b3bc22674095410b",
+    "targetTrace": "transfer/channel-0/transfer/channel-0/ucoin",
+    "targetDenom": "ibc/1D31AE00C2C6994C7BBA5E402F0DFEEBF77777A46D91E812C83B3C0180679C60",
+    "amount": 1
+  },
+  "localServiceFee": "A/B/C/D signed SDK fee fields empty under stock fixture ante configuration",
+  "nativeTarget": {
+    "node_info": {
+      "protocol_version": {
+        "p2p": 8,
+        "block": 11,
+        "app": 0
+      },
+      "id": "80e60f169b5967c0a95c4d0cbd122eb6fc15b706",
+      "listen_addr": "tcp://127.0.0.1:32560",
+      "network": "eos-integrated-64-1",
+      "version": "0.38.17",
+      "channels": "402021222330386061",
+      "moniker": "node0",
+      "other": {
+        "tx_index": "on",
+        "rpc_address": "tcp://127.0.0.1:32561"
+      }
+    },
+    "sync_info": {
+      "latest_block_hash": "A68A430BB138468227F70577D7E74B331910BA636922E10E26A5324A80D375A1",
+      "latest_app_hash": "4118DF25F8C1330FBBCD69F5C4EBE834936C72928AFF7657CBC7887DF0D8741C",
+      "latest_block_height": 1420,
+      "latest_block_time": "2026-11-28T03:05:01.8951644Z",
+      "earliest_block_hash": "77A54CE75F02050683DA6FDEF156D85035821C12EB36BBC66E1D6EF94A925345",
+      "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "earliest_block_height": 1,
+      "earliest_block_time": "2026-11-28T03:03:29.4196299Z",
+      "catching_up": false
+    },
+    "validator_info": {
+      "address": "EC3E7E6236BB58A47CBD972AD8B48EEBB2924077",
+      "pub_key": "+Dda8hfSvoOtIDlA469M9Zq1vl5nNNVMynC1vhsxDps=",
+      "voting_power": 100
+    }
+  },
+  "nominal": "1",
+  "orders": [
+    {
+      "p": {
+        "sequence": 1,
+        "source_port": "transfer",
+        "source_channel": "channel-0",
+        "destination_port": "transfer",
+        "destination_channel": "channel-7",
+        "data": "eyJhbW91bnQiOiIxIiwiZGVub20iOiJ0cmFuc2Zlci9jaGFubmVsLTAvdWNvaW4iLCJtZW1vIjoie1wiZm9yd2FyZFwiOntcInJlY2VpdmVyXCI6XCJmb3J3YXJkaW5nXCIsXCJwb3J0XCI6XCJ0cmFuc2ZlclwiLFwiY2hhbm5lbFwiOlwiY2hhbm5lbC04XCIsXCJ0aW1lb3V0XCI6XCI1MDAwc1wiLFwicmV0cmllc1wiOjAsXCJuZXh0XCI6e1wiZm9yd2FyZFwiOntcInJlY2VpdmVyXCI6XCJpbnZhbGlkLWxvY2FsLXJlY2lwaWVudFwiLFwicG9ydFwiOlwidHJhbnNmZXJcIixcImNoYW5uZWxcIjpcImNoYW5uZWwtNlwiLFwidGltZW91dFwiOlwiNTAwMHNcIixcInJldHJpZXNcIjowfX19fSIsInJlY2VpdmVyIjoiZm9yd2FyZGluZyIsInNlbmRlciI6ImNvc21vczEzZ254ZDI2aGo0ZHJmYTIwZ2x0am5rYTZ6Mjk5Y2hrcXA2dHR4NCJ9",
+        "timeout_height": {},
+        "timeout_timestamp": 1795845099189080600
+      },
+      "q": {
+        "sequence": 1,
+        "source_port": "transfer",
+        "source_channel": "channel-8",
+        "destination_port": "transfer",
+        "destination_channel": "channel-4",
+        "data": "eyJhbW91bnQiOiIxIiwiZGVub20iOiJ1Y29pbiIsIm1lbW8iOiJ7XCJmb3J3YXJkXCI6e1wicmVjZWl2ZXJcIjpcImludmFsaWQtbG9jYWwtcmVjaXBpZW50XCIsXCJwb3J0XCI6XCJ0cmFuc2ZlclwiLFwiY2hhbm5lbFwiOlwiY2hhbm5lbC02XCIsXCJ0aW1lb3V0XCI6XCI1MDAwc1wiLFwicmV0cmllc1wiOjB9fSIsInJlY2VpdmVyIjoiZm9yd2FyZGluZyIsInNlbmRlciI6ImNvc21vczE5NGU4bG5qdHg1dmU4eWFuamo4cHlncnRzaHdhYXdjeG1wcGhxNSJ9",
+        "timeout_height": {},
+        "timeout_timestamp": 1795840099191080600
+      },
+      "child": {
+        "sequence": 1,
+        "source_port": "transfer",
+        "source_channel": "channel-6",
+        "destination_port": "transfer",
+        "destination_channel": "channel-2",
+        "data": "eyJhbW91bnQiOiIxIiwiZGVub20iOiJ0cmFuc2Zlci9jaGFubmVsLTQvdWNvaW4iLCJyZWNlaXZlciI6ImludmFsaWQtbG9jYWwtcmVjaXBpZW50Iiwic2VuZGVyIjoiY29zbW9zMWN5ZmRyd25ucnR1YzNyN2x0N3k3ZHdzZHF6ZTIzdnJwNDljY242In0=",
+        "timeout_height": {},
+        "timeout_timestamp": 1795840099193080600
+      },
+      "error_ack": "eyJlcnJvciI6IkFCQ0kgY29kZTogMTogZXJyb3IgaGFuZGxpbmcgcGFja2V0OiBzZWUgZXZlbnRzIGZvciBkZXRhaWxzIn0=",
+      "a_to_t": {
+        "sequence": 1,
+        "source_port": "transfer",
+        "source_channel": "channel-1",
+        "destination_port": "transfer",
+        "destination_channel": "channel-0",
+        "data": "eyJhbW91bnQiOiIxIiwiZGVub20iOiJ0cmFuc2Zlci9jaGFubmVsLTAvdWNvaW4iLCJyZWNlaXZlciI6ImNvc21vczEzOGtkbTI5NmRkcmU2ZTkzbTBlbTgwcHp2YXFmMnNndHduODA0ZCIsInNlbmRlciI6ImNvc21vczEzZ254ZDI2aGo0ZHJmYTIwZ2x0am5rYTZ6Mjk5Y2hrcXA2dHR4NCJ9",
+        "timeout_height": {},
+        "timeout_timestamp": 1795845099830121800
+      },
+      "recipient": "cosmos138kdm296ddre6e93m0em80pzvaqf2sgtwn804d"
+    }
+  ],
+  "originDenom": "ucoin",
+  "schema": "crypto-craft/stock-single-b164-normal-payment/v1",
+  "scope": "one original cash order with real D application Error, stock C/B/A callbacks and actual signed A-to-T transfer; fresh local ledger; no LP or overlay keeper on the route",
+  "sourceBalances": {
+    "afterDelivery": {
+      "denom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+      "amount": "0"
+    },
+    "afterRefund": {
+      "denom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+      "amount": "1"
+    },
+    "before": {
+      "denom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+      "amount": "1"
+    },
+    "inFlight": {
+      "denom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+      "amount": "0"
+    }
+  },
+  "sourceSeed": {
+    "sequence": 1,
+    "source_port": "transfer",
+    "source_channel": "channel-7",
+    "destination_port": "transfer",
+    "destination_channel": "channel-0",
+    "data": "eyJhbW91bnQiOiIxIiwiZGVub20iOiJ1Y29pbiIsInJlY2VpdmVyIjoiY29zbW9zMTNnbnhkMjZoajRkcmZhMjBnbHRqbmthNnoyOTljaGtxcDZ0dHg0Iiwic2VuZGVyIjoiY29zbW9zMTRxaGZtMnN2dGNhZ3dsbndnN3R6bm04NGd6M3FnenpsdzkwMnNsIn0=",
+    "timeout_height": {},
+    "timeout_timestamp": 1795843891522871900
+  },
+  "sourceSender": "cosmos13gnxd26hj4drfa20gltjnka6z299chkqp6ttx4",
+  "sourceVoucher": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+  "status": "native-stock-service-completed",
+  "targetBalanceBefore": {
+    "denom": "ibc/1D31AE00C2C6994C7BBA5E402F0DFEEBF77777A46D91E812C83B3C0180679C60",
+    "amount": "0"
+  },
+  "targetDenom": "ibc/1D31AE00C2C6994C7BBA5E402F0DFEEBF77777A46D91E812C83B3C0180679C60",
+  "targetPaid": "1",
+  "targetRecipient": "cosmos138kdm296ddre6e93m0em80pzvaqf2sgtwn804d",
+  "targetServiceFee": {
+    "after": {
+      "denom": "atest",
+      "amount": "989000000000000000000"
+    },
+    "before": {
+      "denom": "atest",
+      "amount": "991000000000000000000"
+    },
+    "debited": {
+      "denom": "atest",
+      "amount": "2000000000000000000"
+    },
+    "payer": "cosmos160h6a9a0ynwfwwtxt05pzsaj9ae8m2uejxtnwz"
+  },
+  "targetSuccessAck": "eyJyZXN1bHQiOiJBUT09In0=",
+  "timing": {
+    "refundNanos": 146903200,
+    "scope": "local monotonic wall clock, immediately before the original A send until successful A handling of the T ACK; setup and accounting queries excluded",
+    "serviceNanos": 1724822200,
+    "targetAckNanos": 1699574700
+  },
+  "wallNanos": 10705543300
+}

@@ -1,0 +1,587 @@
+{
+  "schema": "crypto-craft/current-q-independent-cold-acceptance/v1",
+  "verificationStatus": "passed-bounded",
+  "pipelineRoot": "run-evidence/eos-integrated-system/cold-replay-current-q-02",
+  "reviewer": "fresh nonauthor; no native execution",
+  "checks": [
+    {
+      "name": "guard_business_snapshots_and_scope",
+      "status": "passed",
+      "detail": {
+        "onChainRefusals": 5,
+        "typedPreflightOnly": 1,
+        "notApplicable": [
+          "G4",
+          "G6"
+        ],
+        "variableFieldsNotAssertedEqual": [
+          "gas/fees",
+          "nonce",
+          "block time/height/hash"
+        ],
+        "forgedFinalityCoverageClaimed": false,
+        "allSecurityClassesGreen": false
+      }
+    },
+    {
+      "name": "source_refusals_in_actual_native_signed_journal",
+      "status": "passed",
+      "detail": {
+        "G3": {
+          "sdkHash": "8a04e2db693a2d4976d529acbd2adecf0c590f2f897fbeb0ebeda6e0f843eac4",
+          "code": 1,
+          "gas": 45524,
+          "originalLpSigner": "cosmos1uqr7r34r8ps3dzdhyvkm4h04jgcn2h3nek0xww",
+          "nonceBefore": 129,
+          "nonceAfter": 130
+        },
+        "G5-before-cutoff": {
+          "sdkHash": "90d19a12b9bd8f7a0d76ae16692f9f9e24c466d2f683daf01e876f327ac84e05",
+          "code": 1,
+          "gas": 747596,
+          "originalLpSigner": "cosmos1uqr7r34r8ps3dzdhyvkm4h04jgcn2h3nek0xww",
+          "nonceBefore": 130,
+          "nonceAfter": 131
+        }
+      }
+    },
+    {
+      "name": "wide64_source_authorization_funds_and_control",
+      "status": "passed",
+      "detail": {
+        "id": "wide64",
+        "sourceHeight": 2060,
+        "originals": 192,
+        "membershipProofsRecomputed": 195,
+        "actualValidatorCounts": [
+          4,
+          4,
+          5
+        ],
+        "arms": {
+          "root": {
+            "rawComplete": true,
+            "rawReceiptGas": "22892536",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-root/target-result.json",
+            "sameBatchFallback": false
+          },
+          "direct": {
+            "rawComplete": true,
+            "rawReceiptGas": "29514694",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-direct/target-result.json",
+            "sameBatchFallback": false
+          },
+          "groth16": {
+            "rawComplete": true,
+            "rawReceiptGas": "23111418",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-groth16/target-result.json",
+            "sameBatchFallback": false
+          }
+        },
+        "newOutputPaths": true,
+        "notSameHashOrWallTimeClaim": true
+      }
+    },
+    {
+      "name": "wide256_source_authorization_funds_and_control",
+      "status": "passed",
+      "detail": {
+        "id": "wide256",
+        "sourceHeight": 7939,
+        "originals": 768,
+        "membershipProofsRecomputed": 771,
+        "actualValidatorCounts": [
+          4,
+          4,
+          5
+        ],
+        "arms": {
+          "root": {
+            "rawComplete": true,
+            "rawReceiptGas": "107551164",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide256/n256/source/target-root/target-result.json",
+            "sameBatchFallback": false
+          },
+          "direct": {
+            "rawComplete": true,
+            "rawReceiptGas": "134130316",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide256/n256/source/target-direct/target-result.json",
+            "sameBatchFallback": false
+          },
+          "groth16": {
+            "rawComplete": true,
+            "rawReceiptGas": "107784815",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide256/n256/source/target-groth16/target-result.json",
+            "sameBatchFallback": false
+          }
+        },
+        "newOutputPaths": true,
+        "notSameHashOrWallTimeClaim": true
+      }
+    },
+    {
+      "name": "wide1000_source_authorization_funds_and_control",
+      "status": "passed",
+      "detail": {
+        "id": "wide1000",
+        "sourceHeight": 30761,
+        "originals": 3000,
+        "membershipProofsRecomputed": 3003,
+        "actualValidatorCounts": [
+          4,
+          4,
+          5
+        ],
+        "arms": {
+          "root": {
+            "rawComplete": true,
+            "rawReceiptGas": "481996719",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/target-root/target-result.json",
+            "sameBatchFallback": false
+          },
+          "direct": {
+            "rawComplete": false,
+            "rawReceiptGas": "29999209",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/target-direct-cached-fallback/target-result.json",
+            "sameBatchFallback": true
+          },
+          "groth16": {
+            "rawComplete": true,
+            "rawReceiptGas": "482219497",
+            "serviceResult": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/target-groth16/target-result.json",
+            "sameBatchFallback": false
+          }
+        },
+        "newOutputPaths": true,
+        "notSameHashOrWallTimeClaim": true
+      }
+    },
+    {
+      "name": "grouping256x16_source_authorization_funds_and_control",
+      "status": "passed",
+      "detail": {
+        "producerSchema": "crypto-craft/integrated-actual-grouping-proof/v1",
+        "proverStartedField": "not defined by this producer",
+        "actualFullProveWallMs": 26355.1997,
+        "initialChecksReached": "all source memberships, three 16-bucket real balances, 8 historical fast + 248 new payment, and 7 successful receipts per service path",
+        "independentProofAndAllReceiptsVerified": true,
+        "verificationProvenance": "First review verified 3 widths; this narrow continuation verifies the previously omitted grouping proof and 22 signed receipts exactly once"
+      },
+      "initialReviewerFormatInterruption": "KeyError('proverStarted')"
+    },
+    {
+      "name": "new_per_domain_resource_arithmetic_and_physical_dedup",
+      "status": "passed",
+      "detail": {
+        "initialCompletedBeforeFormatInterruption": "all four per-domain physical SDK count/gas/bytes/fee equalities; first three target receipt/native-journal matches",
+        "interruptionCause": "grouping key missing from reviewer evm_runs after non-existent proverStarted access; sole next() exhausted after the arithmetic checks",
+        "remainingGroupingTargetNativeMappings": 22,
+        "mappingCountsByMode": {
+          "root": 7,
+          "direct": 1,
+          "groth16": 7,
+          "direct-cached-fallback": 7
+        },
+        "groupingNativeVmErrorsByMode": {
+          "direct": "out of gas: not enough gas for reentrancy sentry"
+        },
+        "n1000RawOrResourceStreamsRepeated": false,
+        "sdkArithmeticRepeated": false
+      },
+      "initialReviewerFormatInterruption": "StopIteration()"
+    },
+    {
+      "name": "target_refusals_in_actual_native_signed_journal",
+      "status": "passed",
+      "detail": {
+        "G1": {
+          "sdkHash": "f98119a2bd1818350b1798b83445607e65df0388699ef91c6f46218f70a52c3e",
+          "ethereumHash": "a4028227c8fdad33ae8e434f3c266b7b0cd8d5f6831b279c32197eed90d31c87",
+          "sdkCode": 0,
+          "sdkGas": "1500000",
+          "nativeVmError": "execution reverted",
+          "vmReportedGas": 1500000,
+          "receiptGas": "1500000",
+          "signedFeeCoins": []
+        },
+        "G2": {
+          "sdkHash": "1d1746fa4f0892a5589cd62ab822b2a07e5a2e3f9f195fb5ba356617c1217531",
+          "ethereumHash": "14f11a5ea72ac45ecd0a8fb19313af8a715cee6205494e60c396b1584392f535",
+          "sdkCode": 0,
+          "sdkGas": "1500000",
+          "nativeVmError": "execution reverted",
+          "vmReportedGas": 1500000,
+          "receiptGas": "1500000",
+          "signedFeeCoins": []
+        },
+        "G2-cross-menu": {
+          "sdkHash": "da46b7e6aa3c7589cfbdd3a70de2b4760ed99e444e54a253e859403cb917437e",
+          "ethereumHash": "32215ea8e98cd6cf803bba2baf9b221bffde271ad3cad34c666703e83ccbd4ff",
+          "sdkCode": 0,
+          "sdkGas": "1500000",
+          "nativeVmError": "execution reverted",
+          "vmReportedGas": 1500000,
+          "receiptGas": "1500000",
+          "signedFeeCoins": []
+        }
+      }
+    },
+    {
+      "name": "formal_readonly_l4_and_serial_stage_results",
+      "status": "passed",
+      "detail": {
+        "formalModules": 11,
+        "formalTheorems": 37,
+        "l4Decisions": {
+          "support": 5,
+          "reject": 6,
+          "needs_conditions": 2
+        },
+        "L4ProductionAdmission": false,
+        "preparedKeysWasmBundlesReused": true,
+        "independentNativeColdReplayScope": "four new local worlds, not production or a new ceremony",
+        "separateTerminalResults": {
+          "freshHostExit": 0,
+          "fullRunPostflightExit": 0,
+          "originalEffectiveAssertionsExit": 0,
+          "currentPhysicalWslEquivalence": "passed",
+          "windowsInventoryTools": "real-present-and-usable",
+          "finalStaticStatus": "passed",
+          "allProjectGatesGreen": false,
+          "priorCold01FailureAndPostOnlyHistory": "preserved, not used as this full-run success"
+        }
+      }
+    },
+    {
+      "name": "n1000_actual_admission_then_real_fullprove",
+      "status": "passed",
+      "detail": {
+        "timeline": "parent-monotonic.json; integratedMark appends records instead of writing run.log",
+        "waitElapsedNs": 1786075755300,
+        "proofReadyElapsedNs": 1907188608000,
+        "rootInvokeElapsedNs": 1907188608000,
+        "thresholdBytes": 2684354560,
+        "admissionSample": {
+          "capturedUtc": "2026-11-27T14:56:06.5262935Z",
+          "availablePhysicalBytes": 3699093504,
+          "reportedFreeVirtualBytes": 3196153856,
+          "commitLimitBytes": 40781500416,
+          "committedBytes": 37572665344,
+          "commitHeadroomBytes": 3208835072
+        },
+        "actualFullProveWallMs": 104840.1318,
+        "sameLiveTargetWorldAndNormalGuards": "retained; only heavy executor scheduling changed"
+      },
+      "initialReviewerFormatInterruption": "AssertionError()"
+    },
+    {
+      "name": "independent_ethereum_signatures_claim_path_and_new_proofs",
+      "status": "passed",
+      "detail": {
+        "schema": "crypto-craft/independent-cold-evm-verification/v1",
+        "checks": [
+          {
+            "name": "three_refused_eth_signatures_and_normal_fast",
+            "status": "passed",
+            "detail": {
+              "rows": [
+                {
+                  "id": "G1",
+                  "hash": "0xa4028227c8fdad33ae8e434f3c266b7b0cd8d5f6831b279c32197eed90d31c87",
+                  "recoveredActor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+                  "nonce": 8,
+                  "receiptStatus": 0,
+                  "gas": "1500000"
+                },
+                {
+                  "id": "G2",
+                  "hash": "0x14f11a5ea72ac45ecd0a8fb19313af8a715cee6205494e60c396b1584392f535",
+                  "recoveredActor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+                  "nonce": 11,
+                  "receiptStatus": 0,
+                  "gas": "1500000"
+                },
+                {
+                  "id": "G2-cross-menu",
+                  "hash": "0x32215ea8e98cd6cf803bba2baf9b221bffde271ad3cad34c666703e83ccbd4ff",
+                  "recoveredActor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+                  "nonce": 81,
+                  "receiptStatus": 0,
+                  "gas": "1500000"
+                }
+              ],
+              "successfulFastHash": "0xc927ba47fb0a7a3eacd35e022044738488ce81a12690f311d07d09dcc904dba8",
+              "ordering": "missing-root refusal < actual successful identical fast < normal repeat refusal"
+            }
+          },
+          {
+            "name": "cross_menu_claim_is_the_correct_authenticated_original",
+            "status": "passed",
+            "detail": {
+              "originalKey": "19844995753767591739216849021441487609952255031285785977645219672643139680254",
+              "root": "5788055727705946500718773898563315176453188456071851927383621296808360604919",
+              "merkleDepth": 6,
+              "sameOriginalFastAndClaim": true
+            }
+          },
+          {
+            "name": "wide64_new_existing_key_proof",
+            "status": "passed",
+            "detail": {
+              "n": 64,
+              "publicCount": 4,
+              "verified": true,
+              "operation": "verify only; no setup or fullProve"
+            }
+          },
+          {
+            "name": "wide64_receipts_root",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 64,
+              "success": 64,
+              "failed": 0,
+              "receiptGas": "22892536"
+            }
+          },
+          {
+            "name": "wide64_receipts_direct",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 64,
+              "success": 64,
+              "failed": 0,
+              "receiptGas": "29514694"
+            }
+          },
+          {
+            "name": "wide64_receipts_groth16",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 64,
+              "success": 64,
+              "failed": 0,
+              "receiptGas": "23111418"
+            }
+          },
+          {
+            "name": "wide256_new_existing_key_proof",
+            "status": "passed",
+            "detail": {
+              "n": 256,
+              "publicCount": 4,
+              "verified": true,
+              "operation": "verify only; no setup or fullProve"
+            }
+          },
+          {
+            "name": "wide256_receipts_root",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 256,
+              "success": 256,
+              "failed": 0,
+              "receiptGas": "107551164"
+            }
+          },
+          {
+            "name": "wide256_receipts_direct",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 256,
+              "success": 256,
+              "failed": 0,
+              "receiptGas": "134130316"
+            }
+          },
+          {
+            "name": "wide256_receipts_groth16",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 256,
+              "success": 256,
+              "failed": 0,
+              "receiptGas": "107784815"
+            }
+          },
+          {
+            "name": "wide1000_new_existing_key_proof",
+            "status": "passed",
+            "detail": {
+              "n": 1000,
+              "publicCount": 4,
+              "verified": true,
+              "operation": "verify only; no setup or fullProve"
+            }
+          },
+          {
+            "name": "wide1000_receipts_root",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 1000,
+              "success": 1000,
+              "failed": 0,
+              "receiptGas": "481996719"
+            }
+          },
+          {
+            "name": "wide1000_receipts_direct",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 1,
+              "success": 0,
+              "failed": 1,
+              "receiptGas": "29999209"
+            }
+          },
+          {
+            "name": "wide1000_receipts_cached-recovery",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 1000,
+              "success": 1000,
+              "failed": 0,
+              "receiptGas": "482004677"
+            }
+          },
+          {
+            "name": "wide1000_receipts_groth16",
+            "status": "passed",
+            "detail": {
+              "signedTransactions": 1000,
+              "success": 1000,
+              "failed": 0,
+              "receiptGas": "482219497"
+            }
+          }
+        ],
+        "status": "passed",
+        "networkCalls": 0,
+        "newNativeRuns": 0,
+        "newProofs": 0
+      }
+    },
+    {
+      "name": "actual_pre_cutoff_nonreceipt_standard_ics23_verification",
+      "status": "passed",
+      "detail": {
+        "newNativeRuns": 0,
+        "nonmembership": true,
+        "outerMembership": true,
+        "schema": "crypto-craft/independent-current-nonreceipt-proof/v1",
+        "scope": "actual pre-cutoff nonreceipt proof under the authenticated D consensus value; not a fabricated-finality test",
+        "status": "verified"
+      }
+    },
+    {
+      "name": "frozen_scope_and_bounded_write_assurance",
+      "status": "passed",
+      "detail": {
+        "scopeIncludesPreexistingUntrackedAndHistoricalDirty": true,
+        "nativePipelinePeriodStart": "2026-11-27T14:03:33.3323745Z",
+        "nativePipelinePeriodStartUnixNanoseconds": "1795788213332374500",
+        "timestampPrecision": "Exact recorded .NET fractional digits; chain proof/cutoff integer arithmetic unchanged.",
+        "metadataPathsObserved": 22930,
+        "protectedModificationTimesAtOrAfterLaunch": [],
+        "requiresConditions": false,
+        "selectedBeforeAfterByteSnapshots": 32,
+        "selectedEvidenceUnchanged": true,
+        "wholeDirectoryByteForByteUnchangedProven": false,
+        "assurance": "32 selected before/after bytes+mtime plus one terminal path-based metadata observation, including prior native/B164 directories; no whole-directory hash or writer attribution."
+      }
+    }
+  ],
+  "newNativeRunsByReviewer": 0,
+  "newProofsByReviewer": 0,
+  "allSecurityClassesGreen": false,
+  "allProjectGatesGreen": false,
+  "originalHostExitCode": 0,
+  "postOnlyExitCode": null,
+  "fullRunPostflightExitCode": 0,
+  "finalStaticStatus": "passed",
+  "originalEffectiveAssertionsExitCode": 0,
+  "continuedFrom": "run-evidence/eos-integrated-system/cold-clean-review-02/result-01/verification.json",
+  "previouslyPassedChecksConsumedWithoutReexecution": [
+    "guard_business_snapshots_and_scope",
+    "source_refusals_in_actual_native_signed_journal",
+    "wide64_source_authorization_funds_and_control",
+    "wide256_source_authorization_funds_and_control",
+    "wide1000_source_authorization_funds_and_control",
+    "target_refusals_in_actual_native_signed_journal",
+    "formal_readonly_l4_and_serial_stage_results",
+    "independent_ethereum_signatures_claim_path_and_new_proofs",
+    "actual_pre_cutoff_nonreceipt_standard_ics23_verification",
+    "frozen_scope_and_bounded_write_assurance"
+  ],
+  "metadataOnlyContinuation": false,
+  "currentContinuationProofReverifications": 0,
+  "notClaimed": [
+    "all guard variants",
+    "forged-finality refusal",
+    "real signed zero-deadline standard-message refusal",
+    "G4/G6 implementation",
+    "production admission",
+    "new scientific or performance advantage",
+    "retrospective whole-byte freeze proof"
+  ],
+  "scope": "Independent arithmetic, original transaction inclusion, standard proof/signature checks and declared functional before/after states; not a general security audit.",
+  "firstReviewPreserved": "run-evidence/eos-integrated-system/cold-clean-review-02/result-01/verification.json",
+  "continuationScope": "Only three reviewer-format interruptions and the previously unvisited grouping native-journal mapping; no second full/native/proof review",
+  "previouslyPassedChecksReexecuted": 0,
+  "fullReviewExecutions": 1,
+  "metadataAndRemainingMappingContinuation": true,
+  "independentProofVerificationCount": 4,
+  "firstReviewProofs": 3,
+  "previouslyOmittedGroupingProofsNowVerified": 1,
+  "groupingOmissionVerification": "run-evidence/eos-integrated-system/cold-clean-review-02/grouping-omission-01/evm-results.json",
+  "changedCurrentAcceptanceCode": [
+    {
+      "change": "new",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/cold_prover_schedule_test.go.txt",
+      "length": 1395,
+      "sha256": "FE60C0646CB39A6BBA8AE90E7FACA1D7BB4F63F5EA4A64C62E38555B0656E05F"
+    },
+    {
+      "change": "modified",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/postflight.py",
+      "length": 18488,
+      "sha256": "79AFD0D0D7D4E368D37F208A61B31D40979D5C690FDC2C902CFE39E1C5E00C08"
+    },
+    {
+      "change": "new",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/preflight.py",
+      "length": 1985,
+      "sha256": "353ACA0EC8BDA4D922BEF857BB74C98EAD6DD8E9E89640A1C33292459D120188"
+    },
+    {
+      "change": "modified",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/prepare-runtime.py",
+      "length": 4662,
+      "sha256": "64AC11D3A31F3960A7DF4EAC431226E9754A1A068D6173789875D59AF85FF83E"
+    },
+    {
+      "change": "modified",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/README.md",
+      "length": 4503,
+      "sha256": "00843E615B9F8C24834319779D25317DE671904A288132D70B7E692272CB4141"
+    },
+    {
+      "change": "modified",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/run-cold.ps1",
+      "length": 3600,
+      "sha256": "A4FA7076C24C27F4FC1E9D7A85904ACD7867E9E388056CF6EC104DF426143F11"
+    },
+    {
+      "change": "modified",
+      "path": "source-evidence/integrated-system/acceptance/cold-replay/run-sequence.ps1",
+      "length": 9945,
+      "sha256": "3B3FBB05C26D4B6010CE56C13C19FAEF5B1AE9C2418DD50FB767C5630EF44B6D"
+    }
+  ],
+  "currentContinuationExistingProofsNewlyVerified": 1,
+  "offlineVerifierLifecycle": {
+    "completedOutput": "passed before review-owned Node stop",
+    "nodeShutdownAudit": "run-evidence/eos-integrated-system/cold-clean-review-02/grouping-omission-01/owned-node-stop.json",
+    "explanation": "Node wrote all proof/receipt verification results but remained alive; only that stateless reviewer-owned process was stopped. Its nonzero subprocess exit is preserved; the verified output was consumed without rerunning proof checks."
+  }
+}

@@ -1,0 +1,18 @@
+experiment,scope,n,kind,status,wallSeconds,cpuSeconds,peakRssMiB,measurementBoundary
+wide64,wide,64,prove,proved-and-verified,12.5521712,13.126,250.70703125,actual fullProve only when available; a pre-prover failure has no measured prove duration
+wide64,wide,64,proof_process_total,proved-and-verified,13.1787057,,,includes input/prover/verification and recorded admission wait; do not add to its child stages
+wide64,wide,64,compile,compiled,5.4569231,0.016,44.55078125,
+wide64,wide,64,setup,setup-complete,56.3508272,405.657,896.75390625,CPU and processMaxRss describe this Node setup process including its worker threads
+wide256,wide,256,prove,proved-and-verified,30.4870321,31.281,571.55859375,actual fullProve only when available; a pre-prover failure has no measured prove duration
+wide256,wide,256,proof_process_total,proved-and-verified,30.8399552,,,includes input/prover/verification and recorded admission wait; do not add to its child stages
+wide256,wide,256,compile,compiled,21.1412434,0.125,45.5703125,
+wide256,wide,256,setup,setup-complete,171.5786013,1542.094,2068.66796875,CPU and processMaxRss describe this Node setup process including its worker threads
+wide1000,wide,1000,prove,proved-and-verified,164.4730966,165.968,1837.52734375,actual fullProve only when available; a pre-prover failure has no measured prove duration
+wide1000,wide,1000,proof_process_total,proved-and-verified,438.3720836,,,includes input/prover/verification and recorded admission wait; do not add to its child stages
+wide1000,wide,1000,resource_admission_wait,admitted,273.1987474,,,pre-prover physical and commit headroom scheduling; not prover runtime or OOM attribution
+wide1000,wide,1000,compile,compiled,71.22807300000001,0.109,45.51953125,
+wide1000,wide,1000,setup,setup-complete,665.5229148999999,5733.14,6114.2265625,CPU and processMaxRss describe this Node setup process including its worker threads
+grouping256x16,grouping,256,prove,proved-and-verified,44.7917984,45.344,571.1640625,actual fullProve only when available; a pre-prover failure has no measured prove duration
+grouping256x16,grouping,256,proof_process_total,proved-and-verified,45.3409497,,,includes input/prover/verification and recorded admission wait; do not add to its child stages
+grouping256x16,grouping,256,compile,compiled,28.605063899999998,0.124,45.70703125,wall time includes circom child; CPU and processMaxRss describe Node wrapper only; compiler CPU/RSS not sampled
+grouping256x16,grouping,256,setup,setup-complete,177.8996979,1823.875,2170.0859375,CPU and processMaxRss describe this Node setup process including its worker threads

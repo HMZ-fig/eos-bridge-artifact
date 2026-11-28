@@ -1,0 +1,62 @@
+{
+  "actualCHeightAfter": 3114,
+  "bookBeforeQRestoration": {
+    "a_voucher_denom": "ibc/9EEC3DD0ED4A327C1201E4C9ECB68EA74D3E5AB76027524956B66C6D675D2B08",
+    "a_voucher_supply": 744,
+    "a_holder_wallets": [
+      0,
+      0
+    ],
+    "a_other_voucher": 0,
+    "a_pending_p": [
+      false,
+      false
+    ],
+    "a_early_paid": [
+      "1",
+      "1"
+    ],
+    "b_r_ucoin": 744,
+    "b_q_ucoin": 768,
+    "b_total_ucoin": 1512,
+    "b_lp_wallets": [
+      0,
+      0
+    ],
+    "b_original_receiver_ucoin": 27,
+    "b_pending_q": [
+      true,
+      true
+    ],
+    "b_in_flight_q": [
+      true,
+      true
+    ],
+    "b_parent_ack": [
+      false,
+      false
+    ],
+    "b_replaced": [
+      false,
+      false
+    ],
+    "b_withdrawn": [
+      false,
+      false
+    ]
+  },
+  "extraLpProtectionUcoin": 768,
+  "fairness": "equal service, distinct original p/recipients/roots in one sequential live world; not identical cold state",
+  "fastOriginalRedemptions": 24,
+  "fastOriginalsPerMode": 8,
+  "independentTargetPrepayment": 0,
+  "mPerOrder": 1,
+  "orders": 768,
+  "otherOriginalRedemption": 3,
+  "receiptEvidence": "source-native.json and target committed receipts",
+  "recipientCountPerMode": 16,
+  "recipientGroups": 3,
+  "silentCHeight": 3114,
+  "silentObservedWallNanos": 242805517400,
+  "widthPerMode": 256
+}

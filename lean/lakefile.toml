@@ -1,0 +1,14 @@
+name = "eos_bridge_bcra"
+defaultTargets = ["BridgeCore", "FixedAckVerificationSchedule"]
+moreLeanArgs = ["--trust=0"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BridgeCore"
+globs = ["BridgeCore.+"]
+
+[[lean_lib]]
+name = "FixedAckVerificationSchedule"
+

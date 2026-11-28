@@ -1,0 +1,43 @@
+{
+  "schema": "crypto-craft/six-existing-guard-evidence/v1",
+  "policy": "Read existing protected-function/formal evidence only. No disabled-guard variants, payloads, attacks, scans or new chains. No six-class current-host completeness claim.",
+  "classes": [
+    {
+      "id": "G1", "name": "缺动态共识根",
+      "current_integrated": {"status": "normal_path_only", "evidence": "_codex_validation/eos-integrated-system/system-run-1000-history-03/n1000/source/worker-actual-validator-membership-update.json", "meaning": "Actual source set update and authenticated root used by successful normal execution; no missing-root rejection/state-unchanged case executed on this integrated host."},
+      "other_evidence": [{"kind": "earlier-native-rejection", "path": "bridge-framework/cards/B-123-comet-source-consensus-evm-writer.md", "line": 65, "artifact": "_codex_validation/eos-l3-native-consensus-writer/target-author-01/target-direct.json", "meaning": "Missing installed checkpoint returned status0 with unchanged escrow/payment/recipient balances; fixed earlier client, not the new dynamic integrated client."}],
+      "current_host_refusal": "undetermined", "needs": "A recorded protected missing-dynamic-root refusal with exact before/after state would be needed; not run in this closeout."
+    },
+    {
+      "id": "G2", "name": "快慢同权重复",
+      "current_integrated": {"status": "normal_mutual_exclusion_observed", "evidence": "_codex_validation/eos-integrated-system/system-run-grouping-256-16-02/n256/source/target-root/target-result.json", "meaning": "Eight historical fast payments excluded from the 248 later units; each original share fulfilled once in the measured normal service. No additional replay/refusal transaction on this host."},
+      "other_evidence": [{"kind": "earlier-native-rejection-state-unchanged", "path": "bridge-framework/cards/B-123-comet-source-consensus-evm-writer.md", "line": 65, "artifact": "_codex_validation/eos-l3-native-consensus-writer/comparison-author-02/target-comparison.json", "meaning": "Same successful calldata submitted normally again gives status0, unchanged recipient/escrow/spent/paid."}, {"kind": "earlier-native-fast-batch-orders", "path": "bridge-framework/cards/B-63-l4-independent-admission-oracle.md", "line": 42, "meaning": "Both fast-first/batch-first original orders preserve spent/payment; this is the older fixed-signer EVM budget, not current dynamic Q host."}],
+      "current_host_refusal": "undetermined", "needs": "Do not promote measured normal fast deduction into complete current-host replay refusal coverage."
+    },
+    {
+      "id": "G3", "name": "LP替补前提款",
+      "current_integrated": {"status": "normal_authorized_branches_observed", "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md", "meaning": "Error path waits for replacement; actual final-nonreceipt proof authorizes the distinct earlier LP release. No unqualified LP-before-replacement rejection was newly executed."},
+      "other_evidence": [{"kind": "earlier-native-refusal-state-unchanged", "path": "bridge-framework/cards/B-63-l4-independent-admission-oracle.md", "line": 42, "artifact": "_codex_validation/eos-l3-shared-contract/independent-01/independent-review.json", "meaning": "Original LP signs stock withdrawal before own q restored; real status0 and business state unchanged. Different earlier local EVM host."}, {"kind": "conditional-formal-resource-bound", "path": "bridge-framework/cards/B-30-e49-liquidity-freeze-proof.md", "line": 57, "meaning": "Genuine final nonreceipt can close early-refund liability; mere absent ACK/wallclock/consumed p cannot. Assumptions and menu preserved."}],
+      "current_host_refusal": "undetermined", "needs": "The proof-authorized N branch must not be misclassified as a bypass or universal withdrawal prohibition."
+    },
+    {
+      "id": "G4", "name": "L2策略纪元热切/旧纪元重放",
+      "current_integrated": {"status": "not_measured", "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md", "meaning": "Current service fixes Q/8501; dynamic validator membership is not policy/progHash epoch switching."},
+      "other_evidence": [],
+      "current_host_refusal": "undetermined", "needs": "A real authorized policy/progHash epoch mechanism, old in-flight semantics and exact old/new rejection/unchanged-state evidence are absent from this bounded system. No substitute log field or generic model is counted."
+    },
+    {
+      "id": "G5", "name": "伪终局/零截止",
+      "current_integrated": {"status": "normal_final_facts_only", "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md", "meaning": "Actual Error and final nonreceipt with original deadline are used; no forged-finality or zero-deadline input was run on this host."},
+      "other_evidence": [{"kind": "earlier-formal-zero-deadline-refusal", "path": "EXP/E-36-pfm-route-contract.md", "line": 64, "meaning": "Three synchronized zero-deadline plans output unsupportedTimeout after the positive-timestamp guard repair; formal/typed scope, not current native chain."}, {"kind": "conditional-authenticated-finality-requirement", "path": "bridge-framework/cards/B-30-e49-liquidity-freeze-proof.md", "line": 57, "meaning": "Authentication and stable original receipt/deadline assumptions are explicit; absent ACK is not final cancellation."}],
+      "current_host_refusal": "undetermined", "needs": "No general fabricated-finality rejection or current native zero-deadline state-preservation evidence is claimed."
+    },
+    {
+      "id": "G6", "name": "回访池物理别名",
+      "current_integrated": {"status": "not_measured", "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md", "meaning": "Current integrated route is not a revisited-domain service; normal capital ledgers cannot stand in for an alias case."},
+      "other_evidence": [{"kind": "earlier-native-state-and-offline-accounting-refusal", "path": "bridge-framework/cards/B-154-stock-pfm-revisited-custody-independent-acceptance.md", "line": 31, "artifact": "_codex_validation/eos-l3-native-stock-pfm-revisited-custody/independent-01/independent-review.json", "meaning": "One authenticated physical B8 balance is counted once: 19 accepted, duplicate accounting 26 rejected offline. Not a current on-chain attack or shared-pool arbitrary-schedule proof."}],
+      "current_host_refusal": "undetermined", "needs": "Different pool-role labels are not different physical collateral; current route rejection/alias guard remains unmeasured."
+    }
+  ],
+  "summary": {"requested_classes": 6, "current_host_complete_refusal_and_state_unchanged_classes": 0, "overall_security_percentage": null, "all_six_green": false}
+}

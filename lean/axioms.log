@@ -1,0 +1,37 @@
+'BridgeCore.QuantityObligation.safeForSupport_iff' depends on axioms: [propext, Quot.sound]
+'BridgeCore.ExclusiveObligation.single_holder_exclusive' depends on axioms: [propext]
+'BridgeCore.bothRedemptionOrdersSafe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T1.exact_safe_release_iff' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T1.release_above_bound_has_overrefund_witness' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T1.discrete_rounding_gap_strict' does not depend on any axioms
+'BridgeCore.T1.no_safe_and_live_local_rule' does not depend on any axioms
+'BridgeCore.T1.t1_1_local_timeout_insufficient' depends on axioms: [propext]
+'BridgeCore.T1.t1_2_cross_channel_unordered_insufficient' depends on axioms: [propext]
+'BridgeCore.T1.t1_3_cert_expiry_not_obligation_finality' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T1.t1_4_governance_rejection_not_irreversible' depends on axioms: [propext]
+'BridgeCore.T1.t1_5_cutoff_bit_necessary_and_sufficient' depends on axioms: [propext]
+'BridgeCore.T2.silentMiddlePool_accountingSynced' does not depend on any axioms
+'BridgeCore.T2.capital_lower_bound_ge_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T2.kProt_lt_m_violates_solvency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T2.no_early_lp_reclaim_before_replacement' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T2.safe_lp_reclaim_after_replacement' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T2.non_burn_obstruction_without_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T2.revisited_domain_alias_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T3.source_oneshot_guard_necessary' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T3.shared_oneshot_guard_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.T3.shared_late_reachable' does not depend on any axioms
+'BridgeCore.T3.shared_std_reachable' does not depend on any axioms
+'BridgeCore.T3.downstream_forward_extinguishment_necessary' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T4.t4_all_suffix_safety' depends on axioms: [propext, Quot.sound]
+'BridgeCore.T4.silent_middle_early_exec' depends on axioms: [propext]
+'BridgeCore.T4.post_lp_withdrawal_late_refund_exec' depends on axioms: [propext]
+'BridgeCore.T4.standard_first_exec' does not depend on any axioms
+'BridgeCore.T4.standard_first_blocks_late' depends on axioms: [propext]
+'BridgeCore.T4.normal_success_menu_exec' depends on axioms: [propext]
+'BridgeCore.Frontier.frontier_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeCore.Universal.universal_evidence_indistinguishability_impossibility' does not depend on any axioms
+'BridgeCore.Universal.universal_capital_lower_bound' depends on axioms: [propext, Quot.sound]
+'BridgeCore.Universal.universal_no_early_reclaim_at_tight_capital' depends on axioms: [propext, Quot.sound]
+'BridgeCore.Universal.universal_dual_entry_mutex_necessary' depends on axioms: [propext, Quot.sound]
+'BridgeCore.Universal.proofContract_rejects_unanchored_or_reversible' does not depend on any axioms
+'BridgeCore.Universal.eosBridge_attains_universal_lower_bound' depends on axioms: [propext, Quot.sound]

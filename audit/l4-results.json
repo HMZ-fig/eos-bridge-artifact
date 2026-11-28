@@ -1,0 +1,966 @@
+{
+  "schema": "crypto-craft/l4-readonly-results/v1",
+  "read_only": true,
+  "network_calls": 0,
+  "new_chain_runs": 0,
+  "profile_count": 13,
+  "decisions": {
+    "support": 5,
+    "reject": 6,
+    "needs_conditions": 2
+  },
+  "results": [
+    {
+      "id": "hyperbridge",
+      "decision": "support",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [],
+      "legacy_predicate": {
+        "id": "hyperbridge",
+        "name": "Hyperbridge (Partial-Fill Cancel/Refund)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "SAFE",
+        "exact_max_safe_release": 45,
+        "raw_support_release": 45,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": []
+      },
+      "next_action": "The frozen predicate is satisfied; no live transaction is authorized.",
+      "profile_name": "Hyperbridge (Partial-Fill Cancel/Refund)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-01, E-03, E-06; EXP/refund-refinement/HyperbridgeRefund.t.sol",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "ibc-ics721",
+      "decision": "support",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [],
+      "legacy_predicate": {
+        "id": "ibc-ics721",
+        "name": "IBC / ICS-004 & ICS-721 (Ordinary Height Timeout)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "SAFE",
+        "exact_max_safe_release": 1,
+        "raw_support_release": 1,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": []
+      },
+      "next_action": "The frozen predicate is satisfied; no live transaction is authorized.",
+      "profile_name": "IBC / ICS-004 & ICS-721 (Ordinary Height Timeout)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-12, E-13; ibc-go v8.6.1 & ICS-004/ICS-721 fixed spec slices",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "cctp-v2-expiry-only",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.3: Certificate expiry bit alone does not establish obligation finality when renewal is permitted.",
+        "T3.2: Downstream proof does not entail forward extinguishment (claim=0)."
+      ],
+      "legacy_predicate": {
+        "id": "cctp-v2-expiry-only",
+        "name": "Circle CCTP V2 (Naive Expiry-Only Refund Check)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [
+          {
+            "theorem": "T1.3",
+            "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+          },
+          {
+            "theorem": "T3.2",
+            "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Circle CCTP V2 (Naive Expiry-Only Refund Check)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-14; lean/CertificateExpiry.lean",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "ccip-rmn-inplace",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.4: Current execution rejection under governance/config update is not irreversible extinguishment.",
+        "T3.2: Downstream proof does not entail forward extinguishment (claim=0)."
+      ],
+      "legacy_predicate": {
+        "id": "ccip-rmn-inplace",
+        "name": "Chainlink CCIP v1.5.0 RMN (Curse / In-Place setConfig)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [
+          {
+            "theorem": "T1.4",
+            "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+          },
+          {
+            "theorem": "T3.2",
+            "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Chainlink CCIP v1.5.0 RMN (Curse / In-Place setConfig)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-18; fixed RMN / ARMProxy / CommitStore / OffRamp source",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "ibc-pfm-stock-silent",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T2.1: Silent-middle early settlement (no global ledger/witness, L=7) requires K_prot >= m=5, got K=0.",
+        "T2.3a: Non-burn pool at r=L=7 without replacement cannot preserve both redemption orders for m=5."
+      ],
+      "legacy_predicate": {
+        "id": "ibc-pfm-stock-silent",
+        "name": "Stock IBC + PFM (Silent Middle, K_prot=0)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 5,
+        "min_required_protection_capital": 5,
+        "violations": [
+          {
+            "theorem": "T2.1",
+            "reason": "Silent-middle early settlement (no global ledger/witness, L=7) requires K_prot >= m=5, got K=0."
+          },
+          {
+            "theorem": "T2.3a",
+            "reason": "Non-burn pool at r=L=7 without replacement cannot preserve both redemption orders for m=5."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Stock IBC + PFM (Silent Middle, K_prot=0)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-24, E-36, E-49, E-59; PFM v8.2.0",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "op-portal-reprove",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.3: Certificate expiry bit alone does not establish obligation finality when renewal is permitted.",
+        "T1.4: Current execution rejection under governance/config update is not irreversible extinguishment.",
+        "T3.2: Downstream proof does not entail forward extinguishment (claim=0)."
+      ],
+      "legacy_predicate": {
+        "id": "op-portal-reprove",
+        "name": "OP Portal v1.8.0 (gameType Change Re-Prove Boundary)",
+        "audit_tier": "inherited-bounded",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [
+          {
+            "theorem": "T1.3",
+            "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+          },
+          {
+            "theorem": "T1.4",
+            "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+          },
+          {
+            "theorem": "T3.2",
+            "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "OP Portal v1.8.0 (gameType Change Re-Prove Boundary)",
+      "evidence_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-72; op-contracts-v1.8.0 (2073f405)",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "layerzero-v2-nilify-skip",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.1: Local timeout/absence snapshot without terminal destination cancellation.",
+        "T1.3: Certificate expiry bit alone does not establish obligation finality when renewal is permitted.",
+        "T3.2: Downstream proof does not entail forward extinguishment (claim=0)."
+      ],
+      "legacy_predicate": {
+        "id": "layerzero-v2-nilify-skip",
+        "name": "LayerZero V2 (MessagingChannel nilify/skip/burn)",
+        "audit_tier": "source-supported",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [
+          {
+            "theorem": "T1.1",
+            "reason": "Local timeout/absence snapshot without terminal destination cancellation."
+          },
+          {
+            "theorem": "T1.3",
+            "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+          },
+          {
+            "theorem": "T3.2",
+            "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "LayerZero V2 (MessagingChannel nilify/skip/burn)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "LayerZero-Labs/LayerZero-v2@9c741e7f9790639537b1710a203bcdfd73b0b9ac MessagingChannel.sol:L82-L121, EndpointV2.sol:L151-L232",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "wormhole-ntt-ratelimit",
+      "decision": "needs_conditions",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+        "T1.4: distinguishes_governance_update_semantics is undetermined",
+        "T3.2: has_downstream_forward_extinguishment is undetermined"
+      ],
+      "legacy_predicate": {
+        "id": "wormhole-ntt-ratelimit",
+        "name": "Wormhole NTT (RateLimiter Inbound Queue + GuardianSet)",
+        "audit_tier": "source-supported",
+        "verdict": "UNDETERMINED",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": [
+          "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+          "T1.4: distinguishes_governance_update_semantics is undetermined",
+          "T3.2: has_downstream_forward_extinguishment is undetermined"
+        ]
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Wormhole NTT (RateLimiter Inbound Queue + GuardianSet)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "wormhole-foundation/native-token-transfers@5e56c0a0bfce0b3705cc2c1beaffca83dfec5341 NttManager.sol:L299-L365, RateLimiter.sol:L300-L348 (off-chain Guardian set black-box)",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "across-v3-spokepool",
+      "decision": "support",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [],
+      "legacy_predicate": {
+        "id": "across-v3-spokepool",
+        "name": "Across V3 (SpokePool Relayer Fill + HubPool/UMA RootBundle)",
+        "audit_tier": "source-supported",
+        "verdict": "SAFE",
+        "exact_max_safe_release": 50,
+        "raw_support_release": 50,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": []
+      },
+      "next_action": "The frozen predicate is satisfied; no live transaction is authorized.",
+      "profile_name": "Across V3 (SpokePool Relayer Fill + HubPool/UMA RootBundle)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "across-protocol/contracts@08df779bcedc4a7b867494cb3e6e50ba5c57995c contracts/spoke-pools/SpokePool.sol:L122,L986-L1003,L1168-L1172,L1276-L1315,L1701-L1740",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "hyperlane-v3-ism",
+      "decision": "reject",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.4: Current execution rejection under governance/config update is not irreversible extinguishment.",
+        "T3.2: Downstream proof does not entail forward extinguishment (claim=0)."
+      ],
+      "legacy_predicate": {
+        "id": "hyperlane-v3-ism",
+        "name": "Hyperlane V3 (Mailbox.process + Dynamic recipientIsm)",
+        "audit_tier": "source-supported",
+        "verdict": "UNSAFE",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [
+          {
+            "theorem": "T1.4",
+            "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+          },
+          {
+            "theorem": "T3.2",
+            "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+          }
+        ],
+        "missing_evidence": []
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Hyperlane V3 (Mailbox.process + Dynamic recipientIsm)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "hyperlane-xyz/hyperlane-monorepo@30b039cadd377af85af4d9e5eeb24771bf3c301e solidity/contracts/Mailbox.sol:L202-L245,L361,L410-L431",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "arbitrum-nitro-outbox",
+      "decision": "support",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [],
+      "legacy_predicate": {
+        "id": "arbitrum-nitro-outbox",
+        "name": "Arbitrum Nitro (AbsOutbox executeTransaction Confirmed Root)",
+        "audit_tier": "source-supported",
+        "verdict": "SAFE",
+        "exact_max_safe_release": 20,
+        "raw_support_release": 20,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": []
+      },
+      "next_action": "The frozen predicate is satisfied; no live transaction is authorized.",
+      "profile_name": "Arbitrum Nitro (AbsOutbox executeTransaction Confirmed Root)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "OffchainLabs/nitro-contracts@89cb6ec255803a91a6cab7c01d6d639d473f01c8 src/bridge/AbsOutbox.sol:L106,L161-L177,L246",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "stargate-v2",
+      "decision": "needs_conditions",
+      "scope": "fixed-profile-predicate-only",
+      "conditions": [
+        "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+        "T1.4: distinguishes_governance_update_semantics is undetermined",
+        "T3.2: has_downstream_forward_extinguishment is undetermined"
+      ],
+      "legacy_predicate": {
+        "id": "stargate-v2",
+        "name": "Stargate V2 (TokenMessaging Bus + Off-Chain Planner)",
+        "audit_tier": "source-supported",
+        "verdict": "UNDETERMINED",
+        "exact_max_safe_release": 0,
+        "raw_support_release": 0,
+        "min_required_protection_capital": 0,
+        "violations": [],
+        "missing_evidence": [
+          "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+          "T1.4: distinguishes_governance_update_semantics is undetermined",
+          "T3.2: has_downstream_forward_extinguishment is undetermined"
+        ]
+      },
+      "next_action": "Keep the requested native menu; supply missing authenticated conditions before extra release.",
+      "profile_name": "Stargate V2 (TokenMessaging Bus + Off-Chain Planner)",
+      "evidence_tier": "source-supported",
+      "source_anchor": "stargate-protocol/stargate-v2@348621c5430064e8d79445b8c1b8136fe3fbd967 StargatePool.sol:L78-L92, TokenMessaging.sol:L152-L212 (off-chain planner black-box)",
+      "evidence": [
+        "bridge-framework/cards/B-03-mainstream-bridge-audit.md",
+        "bridge-framework/checker/bridge_profiles.json"
+      ]
+    },
+    {
+      "id": "integrated-q",
+      "decision": "support",
+      "scope": "exact-recorded-native-service",
+      "conditions": [
+        "Frozen local execution only; different original p/recipients per arm and sequential non-cold state.",
+        "Source BFT/ICS23 authentication is still complete in the Groth arm; natural authenticated K summaries are available to all arms.",
+        "No tenfold advantage, production throughput, all-bridge security coverage or new primitive is granted."
+      ],
+      "observed": {
+        "source_height": 30761,
+        "source_app_hash": "0x23bf65553a9a7eda65947b7931c871f121c5001e21fe0e3cc119d19acea7903f",
+        "vault": "0xcc59266b6f1791670ac02ea49548dff363fc0bb2",
+        "token": "0x2f0dFeebf77777A46D91e812C83B3C0180679c60"
+      },
+      "recorded_capabilities": {
+        "lp_per_original": 1,
+        "total_original_lp": 3000,
+        "global_witness_chain": false,
+        "global_writable_ledger": false,
+        "unchanged_stock_source": false,
+        "new_cryptographic_primitive": false,
+        "bidirectional_netting": false,
+        "production_mpc": false
+      },
+      "target_status": "all-original-orders-paid",
+      "paid_original_count": 1000,
+      "successful_transactions": 1000,
+      "failed_transactions": 0,
+      "target_receipt_gas": "481996719",
+      "evidence": [
+        "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md",
+        "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/source-ready.json",
+        "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/target-root/target-result.json",
+        "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000/source/lp-silent-capital.json"
+      ],
+      "evidence_tier": "reviewed-local-native"
+    }
+  ],
+  "coverage_boundary": "Six requested classes are an evidence catalog with explicit host/model distinctions, not six current-host attack/refusal reproductions.",
+  "truth_boundary": "No overall accuracy or production-safety percentage is computed from source/profile labels.",
+  "historical_guard_evidence_catalog": {
+    "schema": "crypto-craft/six-existing-guard-evidence/v1",
+    "policy": "Read existing protected-function/formal evidence only. No disabled-guard variants, payloads, attacks, scans or new chains. No six-class current-host completeness claim.",
+    "classes": [
+      {
+        "id": "G1",
+        "name": "缺动态共识根",
+        "current_integrated": {
+          "status": "normal_path_only",
+          "evidence": "_codex_validation/eos-integrated-system/system-run-1000-history-03/n1000/source/worker-actual-validator-membership-update.json",
+          "meaning": "Actual source set update and authenticated root used by successful normal execution; no missing-root rejection/state-unchanged case executed on this integrated host."
+        },
+        "other_evidence": [
+          {
+            "kind": "earlier-native-rejection",
+            "path": "bridge-framework/cards/B-123-comet-source-consensus-evm-writer.md",
+            "line": 65,
+            "artifact": "_codex_validation/eos-l3-native-consensus-writer/target-author-01/target-direct.json",
+            "meaning": "Missing installed checkpoint returned status0 with unchanged escrow/payment/recipient balances; fixed earlier client, not the new dynamic integrated client."
+          }
+        ],
+        "current_host_refusal": "undetermined",
+        "needs": "A recorded protected missing-dynamic-root refusal with exact before/after state would be needed; not run in this closeout."
+      },
+      {
+        "id": "G2",
+        "name": "快慢同权重复",
+        "current_integrated": {
+          "status": "normal_mutual_exclusion_observed",
+          "evidence": "_codex_validation/eos-integrated-system/system-run-grouping-256-16-02/n256/source/target-root/target-result.json",
+          "meaning": "Eight historical fast payments excluded from the 248 later units; each original share fulfilled once in the measured normal service. No additional replay/refusal transaction on this host."
+        },
+        "other_evidence": [
+          {
+            "kind": "earlier-native-rejection-state-unchanged",
+            "path": "bridge-framework/cards/B-123-comet-source-consensus-evm-writer.md",
+            "line": 65,
+            "artifact": "_codex_validation/eos-l3-native-consensus-writer/comparison-author-02/target-comparison.json",
+            "meaning": "Same successful calldata submitted normally again gives status0, unchanged recipient/escrow/spent/paid."
+          },
+          {
+            "kind": "earlier-native-fast-batch-orders",
+            "path": "bridge-framework/cards/B-63-l4-independent-admission-oracle.md",
+            "line": 42,
+            "meaning": "Both fast-first/batch-first original orders preserve spent/payment; this is the older fixed-signer EVM budget, not current dynamic Q host."
+          }
+        ],
+        "current_host_refusal": "undetermined",
+        "needs": "Do not promote measured normal fast deduction into complete current-host replay refusal coverage."
+      },
+      {
+        "id": "G3",
+        "name": "LP替补前提款",
+        "current_integrated": {
+          "status": "normal_authorized_branches_observed",
+          "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md",
+          "meaning": "Error path waits for replacement; actual final-nonreceipt proof authorizes the distinct earlier LP release. No unqualified LP-before-replacement rejection was newly executed."
+        },
+        "other_evidence": [
+          {
+            "kind": "earlier-native-refusal-state-unchanged",
+            "path": "bridge-framework/cards/B-63-l4-independent-admission-oracle.md",
+            "line": 42,
+            "artifact": "_codex_validation/eos-l3-shared-contract/independent-01/independent-review.json",
+            "meaning": "Original LP signs stock withdrawal before own q restored; real status0 and business state unchanged. Different earlier local EVM host."
+          },
+          {
+            "kind": "conditional-formal-resource-bound",
+            "path": "bridge-framework/cards/B-30-e49-liquidity-freeze-proof.md",
+            "line": 57,
+            "meaning": "Genuine final nonreceipt can close early-refund liability; mere absent ACK/wallclock/consumed p cannot. Assumptions and menu preserved."
+          }
+        ],
+        "current_host_refusal": "undetermined",
+        "needs": "The proof-authorized N branch must not be misclassified as a bypass or universal withdrawal prohibition."
+      },
+      {
+        "id": "G4",
+        "name": "L2策略纪元热切/旧纪元重放",
+        "current_integrated": {
+          "status": "not_measured",
+          "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md",
+          "meaning": "Current service fixes Q/8501; dynamic validator membership is not policy/progHash epoch switching."
+        },
+        "other_evidence": [],
+        "current_host_refusal": "undetermined",
+        "needs": "A real authorized policy/progHash epoch mechanism, old in-flight semantics and exact old/new rejection/unchanged-state evidence are absent from this bounded system. No substitute log field or generic model is counted."
+      },
+      {
+        "id": "G5",
+        "name": "伪终局/零截止",
+        "current_integrated": {
+          "status": "normal_final_facts_only",
+          "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md",
+          "meaning": "Actual Error and final nonreceipt with original deadline are used; no forged-finality or zero-deadline input was run on this host."
+        },
+        "other_evidence": [
+          {
+            "kind": "earlier-formal-zero-deadline-refusal",
+            "path": "EXP/E-36-pfm-route-contract.md",
+            "line": 64,
+            "meaning": "Three synchronized zero-deadline plans output unsupportedTimeout after the positive-timestamp guard repair; formal/typed scope, not current native chain."
+          },
+          {
+            "kind": "conditional-authenticated-finality-requirement",
+            "path": "bridge-framework/cards/B-30-e49-liquidity-freeze-proof.md",
+            "line": 57,
+            "meaning": "Authentication and stable original receipt/deadline assumptions are explicit; absent ACK is not final cancellation."
+          }
+        ],
+        "current_host_refusal": "undetermined",
+        "needs": "No general fabricated-finality rejection or current native zero-deadline state-preservation evidence is claimed."
+      },
+      {
+        "id": "G6",
+        "name": "回访池物理别名",
+        "current_integrated": {
+          "status": "not_measured",
+          "evidence": "bridge-framework/cards/B-164-integrated-dynamic-batch-lp-system.md",
+          "meaning": "Current integrated route is not a revisited-domain service; normal capital ledgers cannot stand in for an alias case."
+        },
+        "other_evidence": [
+          {
+            "kind": "earlier-native-state-and-offline-accounting-refusal",
+            "path": "bridge-framework/cards/B-154-stock-pfm-revisited-custody-independent-acceptance.md",
+            "line": 31,
+            "artifact": "_codex_validation/eos-l3-native-stock-pfm-revisited-custody/independent-01/independent-review.json",
+            "meaning": "One authenticated physical B8 balance is counted once: 19 accepted, duplicate accounting 26 rejected offline. Not a current on-chain attack or shared-pool arbitrary-schedule proof."
+          }
+        ],
+        "current_host_refusal": "undetermined",
+        "needs": "Different pool-role labels are not different physical collateral; current route rejection/alias guard remains unmeasured."
+      }
+    ],
+    "summary": {
+      "requested_classes": 6,
+      "current_host_complete_refusal_and_state_unchanged_classes": 0,
+      "overall_security_percentage": null,
+      "all_six_green": false
+    }
+  },
+  "guard_evidence": {
+    "schema": "crypto-craft/current-q-guard-acceptance/v1",
+    "authorObservedConditionsVerified": true,
+    "independentReviewPending": true,
+    "sourceDirectory": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source",
+    "resourceLedger": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/resources/system-resources.json",
+    "guardChanges": false,
+    "newNativeRunsByCollector": 0,
+    "allSixSecurityClassesGreen": false,
+    "cases": [
+      {
+        "id": "G1",
+        "stage": "on-chain",
+        "status": "protected-function-refusal-business-unchanged",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G1.json",
+        "actor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+        "businessStateEqual": true,
+        "physicalSdkKey": "T/f98119a2bd1818350b1798b83445607e65df0388699ef91c6f46218f70a52c3e",
+        "observation": {
+          "ethereumHash": "0xa4028227c8fdad33ae8e434f3c266b7b0cd8d5f6831b279c32197eed90d31c87",
+          "receiptStatus": 0,
+          "receiptGas": "1500000",
+          "ethereumReceiptFee": "0",
+          "nonceBefore": 8,
+          "nonceAfter": 9,
+          "actualBlockTimestamp": 1795788554,
+          "actualBlockNumber": 4542,
+          "preflightError": {
+            "reason": "source root unavailable",
+            "message": "execution reverted: \"source root unavailable\"",
+            "data": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000017736f7572636520726f6f7420756e617661696c61626c65000000000000000000"
+          },
+          "normalSuccessReference": null
+        },
+        "businessSnapshotScope": "original token balances, paid/totalPaid/batch, original allocation/epoch/commitments as applicable",
+        "variableFieldsExcluded": [
+          "nonce",
+          "gas/fee",
+          "time",
+          "block height/hash"
+        ]
+      },
+      {
+        "id": "G2",
+        "stage": "on-chain",
+        "status": "protected-function-refusal-business-unchanged",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G2.json",
+        "actor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+        "businessStateEqual": true,
+        "physicalSdkKey": "T/1d1746fa4f0892a5589cd62ab822b2a07e5a2e3f9f195fb5ba356617c1217531",
+        "observation": {
+          "ethereumHash": "0x14f11a5ea72ac45ecd0a8fb19313af8a715cee6205494e60c396b1584392f535",
+          "receiptStatus": 0,
+          "receiptGas": "1500000",
+          "ethereumReceiptFee": "0",
+          "nonceBefore": 11,
+          "nonceAfter": 12,
+          "actualBlockTimestamp": 1795788558,
+          "actualBlockNumber": 4597,
+          "preflightError": {
+            "reason": "original payment state",
+            "message": "execution reverted: \"original payment state\"",
+            "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000166f726967696e616c207061796d656e7420737461746500000000000000000000"
+          },
+          "normalSuccessReference": {
+            "file": "worker-fast-payment-0.json",
+            "transactionHash": "0xc927ba47fb0a7a3eacd35e022044738488ce81a12690f311d07d09dcc904dba8",
+            "calldataSame": true,
+            "actorSame": true,
+            "missingRootRequestAlsoSame": true,
+            "missingRootTransactionHash": "0xa4028227c8fdad33ae8e434f3c266b7b0cd8d5f6831b279c32197eed90d31c87"
+          }
+        },
+        "businessSnapshotScope": "original token balances, paid/totalPaid/batch, original allocation/epoch/commitments as applicable",
+        "variableFieldsExcluded": [
+          "nonce",
+          "gas/fee",
+          "time",
+          "block height/hash"
+        ]
+      },
+      {
+        "id": "G2-cross-menu",
+        "stage": "on-chain",
+        "status": "protected-function-refusal-business-unchanged",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G2-cross-menu.json",
+        "actor": "0xcDFDFB12C891914a4C0DBdc7BFcfBA6Bbfb41FB0",
+        "businessStateEqual": true,
+        "physicalSdkKey": "T/da46b7e6aa3c7589cfbdd3a70de2b4760ed99e444e54a253e859403cb917437e",
+        "observation": {
+          "ethereumHash": "0x32215ea8e98cd6cf803bba2baf9b221bffde271ad3cad34c666703e83ccbd4ff",
+          "receiptStatus": 0,
+          "receiptGas": "1500000",
+          "ethereumReceiptFee": "0",
+          "nonceBefore": 81,
+          "nonceAfter": 82,
+          "actualBlockTimestamp": 1795788641,
+          "actualBlockNumber": 5872,
+          "preflightError": {
+            "reason": "original payment state",
+            "message": "execution reverted: \"original payment state\"",
+            "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000166f726967696e616c207061796d656e7420737461746500000000000000000000"
+          },
+          "normalSuccessReference": {
+            "file": "worker-fast-payment-0.json",
+            "transactionHash": "0xc927ba47fb0a7a3eacd35e022044738488ce81a12690f311d07d09dcc904dba8",
+            "actorSame": true,
+            "originalKeySame": true,
+            "menus": "successful fast -> normal original claim after actual batch commit",
+            "actualBatchRoot": "5788055727705946500718773898563315176453188456071851927383621296808360604919"
+          }
+        },
+        "businessSnapshotScope": "original token balances, paid/totalPaid/batch, original allocation/epoch/commitments as applicable",
+        "variableFieldsExcluded": [
+          "nonce",
+          "gas/fee",
+          "time",
+          "block height/hash"
+        ]
+      },
+      {
+        "id": "G3",
+        "stage": "on-chain",
+        "status": "protected-function-refusal-business-unchanged",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G3.json",
+        "actor": "cosmos1uqr7r34r8ps3dzdhyvkm4h04jgcn2h3nek0xww",
+        "businessStateEqual": true,
+        "physicalSdkKey": "B-0/8a04e2db693a2d4976d529acbd2adecf0c590f2f897fbeb0ebeda6e0f843eac4",
+        "observation": {
+          "sdkCode": 1,
+          "codespace": "undefined",
+          "actualBlockTime": "2026-11-27T14:10:01.1318311Z",
+          "height": 2204,
+          "nonceBefore": 129,
+          "nonceAfter": 130,
+          "signedFeeCoins": [],
+          "signedGasLimit": 100000000,
+          "resultLog": "failed to execute message; message index: 0: protection still locked or already withdrawn"
+        },
+        "businessSnapshotScope": "original token balances, paid/totalPaid/batch, original allocation/epoch/commitments as applicable",
+        "variableFieldsExcluded": [
+          "nonce",
+          "gas/fee",
+          "time",
+          "block height/hash"
+        ]
+      },
+      {
+        "id": "G5-before-cutoff",
+        "stage": "on-chain",
+        "status": "protected-function-refusal-business-unchanged",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G5-before-cutoff.json",
+        "actor": "cosmos1uqr7r34r8ps3dzdhyvkm4h04jgcn2h3nek0xww",
+        "businessStateEqual": true,
+        "physicalSdkKey": "B-0/90d19a12b9bd8f7a0d76ae16692f9f9e24c466d2f683daf01e876f327ac84e05",
+        "observation": {
+          "sdkCode": 1,
+          "codespace": "undefined",
+          "actualBlockTime": "2026-11-27T14:10:01.1368311Z",
+          "height": 2207,
+          "nonceBefore": 130,
+          "nonceAfter": 131,
+          "signedFeeCoins": [],
+          "signedGasLimit": 100000000,
+          "resultLog": "failed to execute message; message index: 0: authenticated D time has not reached the original cutoff"
+        },
+        "businessSnapshotScope": "original token balances, paid/totalPaid/batch, original allocation/epoch/commitments as applicable",
+        "variableFieldsExcluded": [
+          "nonce",
+          "gas/fee",
+          "time",
+          "block height/hash"
+        ]
+      },
+      {
+        "id": "G5-zero-deadline",
+        "stage": "typed-preflight",
+        "status": "parameter-validation-observed",
+        "primary": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/current-guards/G5-zero-deadline.json",
+        "actor": "cosmos13gnxd26hj4drfa20gltjnka6z299chkqp6ttx4",
+        "businessStateEqual": true,
+        "validationError": "packet timeout height and packet timeout timestamp cannot both be 0: invalid packet",
+        "signedSubmissionPerformed": false,
+        "coverage": "Packet.ValidateBasic only; not a native standard-message refusal and not fabricated-finality coverage"
+      }
+    ],
+    "physicalGuardTransactions": [
+      {
+        "chain": "T",
+        "hash": "f98119a2bd1818350b1798b83445607e65df0388699ef91c6f46218f70a52c3e",
+        "height": 4542,
+        "action": "native-sdk-transaction",
+        "group": "unattributed",
+        "role": "normal_service",
+        "sdkGasUsed": "1500000",
+        "sdkGasWanted": "3000000",
+        "code": 0,
+        "physicalSignedBytes": 4077,
+        "signedFeeCoins": [],
+        "signedGasLimit": "3000000",
+        "explicitFeePayer": null,
+        "hasTip": false,
+        "messageTypes": [
+          "/cosmos.evm.vm.v1.MsgEthereumTx"
+        ],
+        "ethereumHash": "0xa4028227c8fdad33ae8e434f3c266b7b0cd8d5f6831b279c32197eed90d31c87",
+        "vmError": "execution reverted",
+        "vmReturnError": "source root unavailable",
+        "vmGasUsed": "1500000",
+        "observedEthereumReceiptFee": null,
+        "duplicateReferences": 0,
+        "source": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-native-journal.json",
+        "selectedFor": "G1",
+        "analyticalRole": "current_guard_validation",
+        "originalCollectorRole": "normal_service",
+        "accountingBoundary": "subset of the new cold world; never add again to its totals or old B164 performance"
+      },
+      {
+        "chain": "T",
+        "hash": "1d1746fa4f0892a5589cd62ab822b2a07e5a2e3f9f195fb5ba356617c1217531",
+        "height": 4597,
+        "action": "native-sdk-transaction",
+        "group": "unattributed",
+        "role": "normal_service",
+        "sdkGasUsed": "1500000",
+        "sdkGasWanted": "3000000",
+        "code": 0,
+        "physicalSignedBytes": 4077,
+        "signedFeeCoins": [],
+        "signedGasLimit": "3000000",
+        "explicitFeePayer": null,
+        "hasTip": false,
+        "messageTypes": [
+          "/cosmos.evm.vm.v1.MsgEthereumTx"
+        ],
+        "ethereumHash": "0x14f11a5ea72ac45ecd0a8fb19313af8a715cee6205494e60c396b1584392f535",
+        "vmError": "execution reverted",
+        "vmReturnError": "original payment state",
+        "vmGasUsed": "1500000",
+        "observedEthereumReceiptFee": null,
+        "duplicateReferences": 0,
+        "source": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-native-journal.json",
+        "selectedFor": "G2",
+        "analyticalRole": "current_guard_validation",
+        "originalCollectorRole": "normal_service",
+        "accountingBoundary": "subset of the new cold world; never add again to its totals or old B164 performance"
+      },
+      {
+        "chain": "T",
+        "hash": "da46b7e6aa3c7589cfbdd3a70de2b4760ed99e444e54a253e859403cb917437e",
+        "height": 5872,
+        "action": "native-sdk-transaction",
+        "group": "unattributed",
+        "role": "normal_service",
+        "sdkGasUsed": "1500000",
+        "sdkGasWanted": "3000000",
+        "code": 0,
+        "physicalSignedBytes": 653,
+        "signedFeeCoins": [],
+        "signedGasLimit": "3000000",
+        "explicitFeePayer": null,
+        "hasTip": false,
+        "messageTypes": [
+          "/cosmos.evm.vm.v1.MsgEthereumTx"
+        ],
+        "ethereumHash": "0x32215ea8e98cd6cf803bba2baf9b221bffde271ad3cad34c666703e83ccbd4ff",
+        "vmError": "execution reverted",
+        "vmReturnError": "original payment state",
+        "vmGasUsed": "1500000",
+        "observedEthereumReceiptFee": null,
+        "duplicateReferences": 0,
+        "source": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/target-native-journal.json",
+        "selectedFor": "G2-cross-menu",
+        "analyticalRole": "current_guard_validation",
+        "originalCollectorRole": "normal_service",
+        "accountingBoundary": "subset of the new cold world; never add again to its totals or old B164 performance"
+      },
+      {
+        "chain": "B-0",
+        "hash": "8a04e2db693a2d4976d529acbd2adecf0c590f2f897fbeb0ebeda6e0f843eac4",
+        "height": 2204,
+        "action": "current guard: original LP requests before replacement/closing evidence",
+        "group": "unattributed",
+        "role": "normal_service",
+        "sdkGasUsed": "45524",
+        "sdkGasWanted": "100000000",
+        "code": 1,
+        "physicalSignedBytes": 1133,
+        "signedFeeCoins": [],
+        "signedGasLimit": "100000000",
+        "explicitFeePayer": null,
+        "hasTip": false,
+        "messageTypes": [
+          "/crypto.e85.protection.v1.MsgWithdraw"
+        ],
+        "observedEthereumReceiptFee": null,
+        "duplicateReferences": 0,
+        "source": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/source-native.json",
+        "selectedFor": "G3",
+        "analyticalRole": "current_guard_validation",
+        "originalCollectorRole": "normal_service",
+        "accountingBoundary": "subset of the new cold world; never add again to its totals or old B164 performance"
+      },
+      {
+        "chain": "B-0",
+        "hash": "90d19a12b9bd8f7a0d76ae16692f9f9e24c466d2f683daf01e876f327ac84e05",
+        "height": 2207,
+        "action": "current guard: true nonreceipt submitted before original cutoff",
+        "group": "unattributed",
+        "role": "normal_service",
+        "sdkGasUsed": "747596",
+        "sdkGasWanted": "100000000",
+        "code": 1,
+        "physicalSignedBytes": 70070,
+        "signedFeeCoins": [],
+        "signedGasLimit": "100000000",
+        "explicitFeePayer": null,
+        "hasTip": false,
+        "messageTypes": [
+          "/crypto.l3.proofrelease.v1.MsgWithdrawWithEvidence"
+        ],
+        "observedEthereumReceiptFee": null,
+        "duplicateReferences": 0,
+        "source": "run-evidence/eos-integrated-system/cold-replay-current-q-02/native/wide64/n64/source/source-native.json",
+        "selectedFor": "G5-before-cutoff",
+        "analyticalRole": "current_guard_validation",
+        "originalCollectorRole": "normal_service",
+        "accountingBoundary": "subset of the new cold world; never add again to its totals or old B164 performance"
+      }
+    ],
+    "perDomainGuardCosts": {
+      "T": {
+        "physicalTransactions": 3,
+        "sdkGasUsed": 4500000,
+        "physicalSignedBytes": 8807,
+        "signedFeeCoins": {}
+      },
+      "B-0": {
+        "physicalTransactions": 2,
+        "sdkGasUsed": 793120,
+        "physicalSignedBytes": 71203,
+        "signedFeeCoins": {}
+      }
+    },
+    "classScope": {
+      "G1": "actual valid business request before dynamic source-root installation; then normal success",
+      "G2": "same fast business request replay plus legitimate claim of the same already-fast original after actual batch commit",
+      "G3": "original LP本人 withdrawal before original replacement/eligibility; business state unchanged",
+      "G4": {
+        "reason": "fixed 8501; no policy-epoch hot switch is implemented in this host",
+        "status": "not_applicable"
+      },
+      "G5": "true nonreceipt before cutoff refused; zero deadline is typed Packet.ValidateBasic only, no standard signed-message or forged-finality claim",
+      "G6": {
+        "reason": "this integrated route is not the revisited-domain route; old B154 is not current-host evidence",
+        "status": "not_applicable"
+      }
+    },
+    "boundaries": [
+      "No disabled guards, attack variants or new mechanisms.",
+      "SDK code and EVM status are separate: an embedded VM refusal can have SDK code 0.",
+      "Gas/fees, signer nonce, block time/hash may change; only declared business projections are equal.",
+      "This is bounded normal protected-function validation, not all-security coverage or production admission.",
+      "Guard costs are separately attributable subset rows; never add SDK gas and its EVM components or mix them into frozen B164 performance."
+    ]
+  },
+  "native_runs_mapping": {
+    "('original-voucher-batch', 256)": "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/wide256/n256",
+    "('original-voucher-batch', 1000)": "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/wide1000/n1000",
+    "('same-recipient-grouping', 256)": "_codex_validation/eos-integrated-system/cold-replay-current-q-02/native/grouping256x16/n256"
+  },
+  "guard_evidence_scope": "New replay normal refusal evidence; old catalog is explicitly historical. Nonapplicable categories do not become six security successes.",
+  "current_replay_guard_acceptance": "run-evidence/eos-integrated-system/cold-replay-current-q-02/current-guard-acceptance.json"
+}

@@ -1,0 +1,218 @@
+{
+  "count": 13,
+  "results": [
+    {
+      "id": "hyperbridge",
+      "name": "Hyperbridge (Partial-Fill Cancel/Refund)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "SAFE",
+      "exact_max_safe_release": 45,
+      "raw_support_release": 45,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "ibc-ics721",
+      "name": "IBC / ICS-004 & ICS-721 (Ordinary Height Timeout)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "SAFE",
+      "exact_max_safe_release": 1,
+      "raw_support_release": 1,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "cctp-v2-expiry-only",
+      "name": "Circle CCTP V2 (Naive Expiry-Only Refund Check)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [
+        {
+          "theorem": "T1.3",
+          "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+        },
+        {
+          "theorem": "T3.2",
+          "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "ccip-rmn-inplace",
+      "name": "Chainlink CCIP v1.5.0 RMN (Curse / In-Place setConfig)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [
+        {
+          "theorem": "T1.4",
+          "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+        },
+        {
+          "theorem": "T3.2",
+          "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "ibc-pfm-stock-silent",
+      "name": "Stock IBC + PFM (Silent Middle, K_prot=0)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 5,
+      "min_required_protection_capital": 5,
+      "violations": [
+        {
+          "theorem": "T2.1",
+          "reason": "Silent-middle early settlement (no global ledger/witness, L=7) requires K_prot >= m=5, got K=0."
+        },
+        {
+          "theorem": "T2.3a",
+          "reason": "Non-burn pool at r=L=7 without replacement cannot preserve both redemption orders for m=5."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "ibc-pfm-bridge-eos-t4",
+      "name": "Bridge-EOS T4 Protected IBC + PFM (K_prot=m, C2/E42/E49)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "SAFE",
+      "exact_max_safe_release": 5,
+      "raw_support_release": 5,
+      "min_required_protection_capital": 5,
+      "violations": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "op-portal-reprove",
+      "name": "OP Portal v1.8.0 (gameType Change Re-Prove Boundary)",
+      "audit_tier": "inherited-bounded",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [
+        {
+          "theorem": "T1.3",
+          "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+        },
+        {
+          "theorem": "T1.4",
+          "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+        },
+        {
+          "theorem": "T3.2",
+          "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "layerzero-v2-nilify-skip",
+      "name": "LayerZero V2 (MessagingChannel nilify/skip/burn)",
+      "audit_tier": "source-supported",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [
+        {
+          "theorem": "T1.1",
+          "reason": "Local timeout/absence snapshot without terminal destination cancellation."
+        },
+        {
+          "theorem": "T1.3",
+          "reason": "Certificate expiry bit alone does not establish obligation finality when renewal is permitted."
+        },
+        {
+          "theorem": "T3.2",
+          "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "wormhole-ntt-ratelimit",
+      "name": "Wormhole NTT (RateLimiter Inbound Queue + GuardianSet)",
+      "audit_tier": "source-supported",
+      "verdict": "UNDETERMINED",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": [
+        "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+        "T1.4: distinguishes_governance_update_semantics is undetermined",
+        "T3.2: has_downstream_forward_extinguishment is undetermined"
+      ]
+    },
+    {
+      "id": "across-v3-spokepool",
+      "name": "Across V3 (SpokePool Relayer Fill + HubPool/UMA RootBundle)",
+      "audit_tier": "source-supported",
+      "verdict": "SAFE",
+      "exact_max_safe_release": 50,
+      "raw_support_release": 50,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "hyperlane-v3-ism",
+      "name": "Hyperlane V3 (Mailbox.process + Dynamic recipientIsm)",
+      "audit_tier": "source-supported",
+      "verdict": "UNSAFE",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [
+        {
+          "theorem": "T1.4",
+          "reason": "Current execution rejection under governance/config update is not irreversible extinguishment."
+        },
+        {
+          "theorem": "T3.2",
+          "reason": "Downstream proof does not entail forward extinguishment (claim=0)."
+        }
+      ],
+      "missing_evidence": []
+    },
+    {
+      "id": "arbitrum-nitro-outbox",
+      "name": "Arbitrum Nitro (AbsOutbox executeTransaction Confirmed Root)",
+      "audit_tier": "source-supported",
+      "verdict": "SAFE",
+      "exact_max_safe_release": 20,
+      "raw_support_release": 20,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "stargate-v2",
+      "name": "Stargate V2 (TokenMessaging Bus + Off-Chain Planner)",
+      "audit_tier": "source-supported",
+      "verdict": "UNDETERMINED",
+      "exact_max_safe_release": 0,
+      "raw_support_release": 0,
+      "min_required_protection_capital": 0,
+      "violations": [],
+      "missing_evidence": [
+        "T1.1: has_terminal_cancel_or_monotonic_deadline is undetermined",
+        "T1.4: distinguishes_governance_update_semantics is undetermined",
+        "T3.2: has_downstream_forward_extinguishment is undetermined"
+      ]
+    }
+  ]
+}

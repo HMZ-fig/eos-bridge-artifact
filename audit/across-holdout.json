@@ -1,0 +1,16 @@
+{
+  "stage": "independent-offline-origin-recompute",
+  "origin_transaction": "0xbe5120d14e05b32c12bb915e368f4f78d541abe70c58c4d3c4edf405d9f00b35",
+  "ethereum_block": 23579397,
+  "block_utc": "2025-10-15T00:04:23.000Z",
+  "original_deposit_id": 3279875,
+  "retained_log_order_predecessors": 3,
+  "independently_rebuilt_signed_bytes": 544,
+  "calldata_bytes": 429,
+  "execution_gas": 78054,
+  "execution_fee_wei": "15987395719740",
+  "actual_origin_usdc_atomic": "500545922",
+  "quoted_output_usdc_atomic": "500491812",
+  "destination_payout": null,
+  "repayment": "needs_conditions"
+}

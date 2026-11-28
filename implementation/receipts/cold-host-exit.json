@@ -1,0 +1,11 @@
+{
+  "startedUtc": "2026-11-27T14:03:33.3323745Z",
+  "paperChanged": false,
+  "finishedUtc": "2026-11-27T15:32:13.2575197Z",
+  "hostPid": 45736,
+  "independentReview": "pending",
+  "schema": "crypto-craft/cold-replay-host-exit/v1",
+  "failure": null,
+  "exitCode": 0,
+  "guardDisablingOrAttackRuns": 0
+}

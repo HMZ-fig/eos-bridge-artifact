@@ -1,0 +1,41 @@
+{
+  "anchor_hash_from_b96": "0xfbc1ac361d95925990d7614a3048130b078cba31f82345c1a557d3fd6af6281a",
+  "credit_event_count": 0,
+  "credit_query_issued": true,
+  "credit_threshold_change": "unknown",
+  "decision": "needs_conditions",
+  "decoded_credit_events": [],
+  "deployed_scope_sha256": "ccc5e430e09c21b300bfce2c64a8b8e4a8bc656a1f0c2e627c881d4924c703d5",
+  "destination_payment": "unknown",
+  "ethereum_credit_contract_at_anchor": "src/messaging/CreditMessagingMintableBurnable.sol:CreditMessagingMintableBurnable",
+  "filter": {
+    "address": "0xc026395860db2d07ee33e05fe50ed7bd583189c7",
+    "fromBlock": "0x1945a22",
+    "toBlock": "0x1945a81",
+    "topics": [
+      "0x10c5f2b007767d266c6c75c86ae9ed0c74e6320b30bda231af7396a990e7263c"
+    ]
+  },
+  "first_qualifying_credit": null,
+  "fixture_sha256": "079a30f68a2c5311d131ba1ae7b57de1f3c4bfe7a0dc6291d620844879bbf3e7",
+  "http_status": 200,
+  "matched_anchor_hash": "0xfbc1ac361d95925990d7614a3048130b078cba31f82345c1a557d3fd6af6281a",
+  "observed_authority": "unknown",
+  "path_eid": 30110,
+  "pending_credit_dispatch": "unknown",
+  "provider_finalized_head": {
+    "hash": "0x8e4690e240a18948af2c8edd9f485d0dc6fb36d5769ae528cb4ad60f6914eb6d",
+    "number": 26499776
+  },
+  "qualifying_credit_count": 0,
+  "range": {
+    "blocks_inclusive": 96,
+    "first": 26499618,
+    "last": 26499713
+  },
+  "readiness_file": "01-readiness-01.json",
+  "rpc": "https://eth.drpc.org",
+  "schema": "eos-l3-stargate-credit-holdout/b98-v1",
+  "stop_reason": "no_positive_credit_for_fixed_path_in_returned_window",
+  "window_result": "observed"
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "crypto-craft/cctp-b79-independent-review/v1",
+  "manifestHash": "af3a7c852ad2b6bea55f2ce1b9678e1b1838c00fe82c0256d2474add4f2fb42a",
+  "rawFiles": 24,
+  "frozenPrograms": {
+    "bridge-framework/gates/l3_cctp_archival_pair.py": {
+      "preregistered": "ef1c02ddcba7eabf6fdc36294e7931ec470eec0305aff28ae595457645e547de",
+      "current": "ef1c02ddcba7eabf6fdc36294e7931ec470eec0305aff28ae595457645e547de"
+    },
+    "bridge-framework/gates/locate_cctp_public_pair.py": {
+      "preregistered": "5a05ac09dd49681991e814763d81907f2f7450ace870523bb0f9b426a847afca",
+      "current": "5a05ac09dd49681991e814763d81907f2f7450ace870523bb0f9b426a847afca"
+    },
+    "bridge-framework/gates/extract_l3_cctp_archive.py": {
+      "preregistered": "6f2f28e365d877e8415420340c3aba93cafc8bd525496e180eb536d5759927c3",
+      "current": "6f2f28e365d877e8415420340c3aba93cafc8bd525496e180eb536d5759927c3"
+    },
+    "bridge-framework/gates/check_l3_observation_certificate.py": {
+      "preregistered": "b063987c3e04c9d63f25429d3ca1b8bf110f21f4999a0c86a8db1a513374071f",
+      "current": "b063987c3e04c9d63f25429d3ca1b8bf110f21f4999a0c86a8db1a513374071f"
+    }
+  },
+  "selection": {
+    "source": "0x07610c2b0e48c632d941a610531408cac091bca33860b963d9373bcf8e3e3535",
+    "source_height": 26498455,
+    "page": 2,
+    "destination": "0x6bfcc03f8a852d4e86c1f84703a14c5fe65bd488a6a021cb9bb7189fd3848661",
+    "result": "selected",
+    "target_height": 62478104
+  },
+  "source": {
+    "transaction": "0x07610c2b0e48c632d941a610531408cac091bca33860b963d9373bcf8e3e3535",
+    "chain": 1,
+    "position": 94,
+    "height": 26498455,
+    "block": "0xf3d7b97d1bb40517dbe0156f27ea2dfea2103dbdd108c9743c7575a3200e350a",
+    "utc": "2026-11-26T09:24:23.000Z",
+    "actor": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+    "signedBytes": 335,
+    "calldataBytes": 228,
+    "gasUsed": 114157,
+    "priceWei": "0x4ff1c0f",
+    "executionWei": "9569521831139"
+  },
+  "destination": {
+    "transaction": "0x6bfcc03f8a852d4e86c1f84703a14c5fe65bd488a6a021cb9bb7189fd3848661",
+    "chain": 8453,
+    "position": 4,
+    "height": 62478104,
+    "block": "0xe47a43444634eb198648882cff5c6073163ef38c6069c93e682c58ca30cb46a6",
+    "utc": "2026-11-26T09:39:56.000Z",
+    "actor": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+    "signedBytes": 784,
+    "calldataBytes": 676,
+    "gasUsed": 154140,
+    "priceWei": "0x66ff30",
+    "executionWei": "1040445000000"
+  },
+  "original": {
+    "recipient": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+    "callerGuard": "0x0000000000000000000000000000000000000000",
+    "originalDebit": {
+      "from": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+      "to": "0xfd78ee919681417d192449715b2594ab58f5d002",
+      "amount": "67078992982",
+      "log": 342
+    },
+    "originalBurn": {
+      "from": "0xfd78ee919681417d192449715b2594ab58f5d002",
+      "to": "0x0000000000000000000000000000000000000000",
+      "amount": "67078992982",
+      "log": 344
+    },
+    "originalMint": {
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+      "amount": "67078992982",
+      "log": 4
+    },
+    "fee": "0",
+    "cap": "0",
+    "sourceLog": 345,
+    "targetLog": 6,
+    "nonce": "0xa4a541883e2979e9e3596718d07aa3dd95c69072f7333550d8aac8a77b45cd3c",
+    "messageHash": "0x5be056c280badbbff85a08f4e8fc533baf7f1668abe6f4fb659e07b250e58253",
+    "messageBytes": 376,
+    "attestationBytes": 130
+  },
+  "authority": {
+    "targetRegistry": {
+      "parent": {
+        "block": 62478103,
+        "threshold": 2,
+        "signers": [
+          "0x52ed4cbff8dce6a19748043f3240ec03c834bcef",
+          "0x725b06f73ff761ef5390e39315e2bfbf60d33f96"
+        ],
+        "implementation": "0x7db629f6acc20be49a0a7565c21cc178e9ac21e3",
+        "implementationRuntimeHash": "0x1c103738027742a17d3758356fc53deff294f9ac593189e104542e781c6f04a5"
+      },
+      "post": {
+        "block": 62478104,
+        "threshold": 2,
+        "signers": [
+          "0x52ed4cbff8dce6a19748043f3240ec03c834bcef",
+          "0x725b06f73ff761ef5390e39315e2bfbf60d33f96"
+        ],
+        "implementation": "0x7db629f6acc20be49a0a7565c21cc178e9ac21e3",
+        "implementationRuntimeHash": "0x1c103738027742a17d3758356fc53deff294f9ac593189e104542e781c6f04a5"
+      }
+    },
+    "targetTransmitterLogs": 1,
+    "sourceHistoricalError": "HTTP Error 403: Forbidden"
+  },
+  "fees": {
+    "baseDataFeeWei": "2773644209",
+    "baseKnownFeeWei": "1043218644209",
+    "baseOperatorFee": "undetermined"
+  },
+  "shared": {
+    "case": "ethereum-base-standard:0x6bfcc03f8a852d4e86c1f84703a14c5fe65bd488a6a021cb9bb7189fd3848661",
+    "substrate": "cctp",
+    "named_candidate_observations": [
+      {
+        "id": "0x6bfcc03f8a852d4e86c1f84703a14c5fe65bd488a6a021cb9bb7189fd3848661",
+        "shape": "settlement-only",
+        "advice": {
+          "decision": "needs_conditions",
+          "reason": "public_history_has_no_current_native_observation"
+        }
+      }
+    ],
+    "menu_position": "needs_conditions",
+    "coordinate_evidence_grades": {
+      "eligibility": "undetermined",
+      "protection": "not_applicable",
+      "cost": "verified"
+    }
+  },
+  "result": "accepted-accounting-of-held-out-direct-standard-historical-pair",
+  "bounds": [
+    "transaction signature and attestation independently verified",
+    "receipt and historical state still rely on named public RPC data",
+    "first custody, eligibility, and exact operator fee unobserved",
+    "CCTP does not share B56 native refund and restoration service budget"
+  ]
+}

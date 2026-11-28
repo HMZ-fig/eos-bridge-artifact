@@ -1,0 +1,98 @@
+{
+  "schema": "crypto-craft/l4-readonly-requests/v1",
+  "requests": [
+    {
+      "id": "hyperbridge",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "ibc-ics721",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "cctp-v2-expiry-only",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "ccip-rmn-inplace",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "ibc-pfm-stock-silent",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "op-portal-reprove",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "layerzero-v2-nilify-skip",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "wormhole-ntt-ratelimit",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "across-v3-spokepool",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "hyperlane-v3-ism",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "arbitrum-nitro-outbox",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "stargate-v2",
+      "environment": "frozen-profile",
+      "service": "frozen-obligation-review",
+      "requirements": {}
+    },
+    {
+      "id": "integrated-q",
+      "environment": "recorded-local-native",
+      "service": "original-voucher-batch",
+      "N": 1000,
+      "mode": "sourceRoot",
+      "source_height": 30609,
+      "source_app_hash": "0x2a88ed900827083923528f08dc97582f3687d5b5135abf1ce3b2e6f8800e659d",
+      "vault": "0x1addf1d5a98c4346823a46b8e93486500ca93b60",
+      "token": "0x2f0dFeebf77777A46D91e812C83B3C0180679c60",
+      "requirements": {
+        "lp_per_original": 1,
+        "total_original_lp": 3000,
+        "global_witness_chain": false,
+        "global_writable_ledger": false,
+        "unchanged_stock_source": false,
+        "new_cryptographic_primitive": false,
+        "bidirectional_netting": false,
+        "production_mpc": false
+      }
+    }
+  ]
+}

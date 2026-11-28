@@ -1,0 +1,499 @@
+{
+  "schema": "bridge-eos-profiles-v1",
+  "bridges": [
+    {
+      "id": "hyperbridge",
+      "name": "Hyperbridge (Partial-Fill Cancel/Refund)",
+      "paradigm": "Proof-driven multi-chain intent/message bridge",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-01, E-03, E-06; EXP/refund-refinement/HyperbridgeRefund.t.sol",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 100,
+        "accounted_A": 25,
+        "already_refunded_R": 0,
+        "observed_support_S": [30],
+        "own_share_m": 45,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "SAFE",
+      "expected_max_release": 45
+    },
+    {
+      "id": "ibc-ics721",
+      "name": "IBC / ICS-004 & ICS-721 (Ordinary Height Timeout)",
+      "paradigm": "Light-client ordered/unordered message & NFT bridge",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-12, E-13; ibc-go v8.6.1 & ICS-004/ICS-721 fixed spec slices",
+      "obligation_type": "X",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 1,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0],
+        "own_share_m": 1,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "SAFE",
+      "expected_max_release": 1
+    },
+    {
+      "id": "cctp-v2-expiry-only",
+      "name": "Circle CCTP V2 (Naive Expiry-Only Refund Check)",
+      "paradigm": "Burn-and-mint attestation stablecoin bridge",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-14; lean/CertificateExpiry.lean",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": false,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": false,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 100,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 100],
+        "own_share_m": 100,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "ccip-rmn-inplace",
+      "name": "Chainlink CCIP v1.5.0 RMN (Curse / In-Place setConfig)",
+      "paradigm": "Committee + Risk Management Network message bridge",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-18; fixed RMN / ARMProxy / CommitStore / OffRamp source",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": false,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": false,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 50,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 50],
+        "own_share_m": 50,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "ibc-pfm-stock-silent",
+      "name": "Stock IBC + PFM (Silent Middle, K_prot=0)",
+      "paradigm": "Asynchronous multi-hop routing bridge (without protection)",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-24, E-36, E-49, E-59; PFM v8.2.0",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 5,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0],
+        "own_share_m": 5,
+        "other_claims_L": 7,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": true,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": true,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "ibc-pfm-bridge-eos-t4",
+      "name": "Bridge-EOS T4 Protected IBC + PFM (K_prot=m, C2/E42/E49)",
+      "paradigm": "Protected multi-hop bridge hitting exact T1-T3 lower bounds",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-42, E-49; bridge-framework/lean/BridgeCore/T4MatchingConstruction.lean",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 5,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0],
+        "own_share_m": 5,
+        "other_claims_L": 7,
+        "protection_capital_K": 5,
+        "silent_middle_early_settle": true,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "SAFE",
+      "expected_max_release": 5
+    },
+    {
+      "id": "op-portal-reprove",
+      "name": "OP Portal v1.8.0 (gameType Change Re-Prove Boundary)",
+      "paradigm": "Optimistic Rollup withdrawal bridge",
+      "audit_tier": "inherited-bounded",
+      "source_anchor": "EXP/E-72; op-contracts-v1.8.0 (2073f405)",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": false,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": false,
+        "distinguishes_governance_update_semantics": false,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 10,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 10],
+        "own_share_m": 10,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "layerzero-v2-nilify-skip",
+      "name": "LayerZero V2 (MessagingChannel nilify/skip/burn)",
+      "paradigm": "Modular DVN + unordered/admin-recoverable messaging",
+      "audit_tier": "source-supported",
+      "source_anchor": "LayerZero-Labs/LayerZero-v2@9c741e7f9790639537b1710a203bcdfd73b0b9ac MessagingChannel.sol:L82-L121, EndpointV2.sol:L151-L232",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": false,
+        "has_direct_downstream_root": false
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": false,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": false,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 100,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 100],
+        "own_share_m": 100,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "wormhole-ntt-ratelimit",
+      "name": "Wormhole NTT (RateLimiter Inbound Queue + GuardianSet)",
+      "paradigm": "Threshold Guardian VAA + sliding-window rate-limited bridge",
+      "audit_tier": "source-supported",
+      "source_anchor": "wormhole-foundation/native-token-transfers@5e56c0a0bfce0b3705cc2c1beaffca83dfec5341 NttManager.sol:L299-L365, RateLimiter.sol:L300-L348 (off-chain Guardian set black-box)",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": null,
+        "has_direct_downstream_root": false
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": null,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": null,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 100,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 100],
+        "own_share_m": 100,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNDETERMINED",
+      "expected_max_release": 0
+    },
+    {
+      "id": "across-v3-spokepool",
+      "name": "Across V3 (SpokePool Relayer Fill + HubPool/UMA RootBundle)",
+      "paradigm": "Optimistic intent bridge with relayer LP capital + UMA witness root",
+      "audit_tier": "source-supported",
+      "source_anchor": "across-protocol/contracts@08df779bcedc4a7b867494cb3e6e50ba5c57995c contracts/spoke-pools/SpokePool.sol:L122,L986-L1003,L1168-L1172,L1276-L1315,L1701-L1740",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": true,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": false
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 50,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0],
+        "own_share_m": 50,
+        "other_claims_L": 200,
+        "protection_capital_K": 50,
+        "silent_middle_early_settle": true,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "SAFE",
+      "expected_max_release": 50
+    },
+    {
+      "id": "hyperlane-v3-ism",
+      "name": "Hyperlane V3 (Mailbox.process + Dynamic recipientIsm)",
+      "paradigm": "Modular ISM verification + post-dispatch hooks",
+      "audit_tier": "source-supported",
+      "source_anchor": "hyperlane-xyz/hyperlane-monorepo@30b039cadd377af85af4d9e5eeb24771bf3c301e solidity/contracts/Mailbox.sol:L202-L245,L361,L410-L431",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": false,
+        "has_direct_downstream_root": false
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": false,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 40,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 40],
+        "own_share_m": 40,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNSAFE",
+      "expected_max_release": 0
+    },
+    {
+      "id": "arbitrum-nitro-outbox",
+      "name": "Arbitrum Nitro (AbsOutbox executeTransaction Confirmed Root)",
+      "paradigm": "Optimistic Rollup L2->L1 challenge + confirmed send root",
+      "audit_tier": "source-supported",
+      "source_anchor": "OffchainLabs/nitro-contracts@89cb6ec255803a91a6cab7c01d6d639d473f01c8 src/bridge/AbsOutbox.sol:L106,L161-L177,L246",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": true,
+        "has_direct_downstream_root": true
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": true,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": true,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 20,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0],
+        "own_share_m": 20,
+        "other_claims_L": 0,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "SAFE",
+      "expected_max_release": 20
+    },
+    {
+      "id": "stargate-v2",
+      "name": "Stargate V2 (TokenMessaging Bus + Off-Chain Planner)",
+      "paradigm": "Shared liquidity pool + batched bus + off-chain planner",
+      "audit_tier": "source-supported",
+      "source_anchor": "stargate-protocol/stargate-v2@348621c5430064e8d79445b8c1b8136fe3fbd967 StargatePool.sol:L78-L92, TokenMessaging.sol:L152-L212 (off-chain planner black-box)",
+      "obligation_type": "Q",
+      "budget": {
+        "has_global_writable_ledger": false,
+        "has_global_witness_chain": false,
+        "preserves_native_menu": true,
+        "has_source_oneshot_guard": true,
+        "has_downstream_forward_extinguishment": null,
+        "has_direct_downstream_root": false
+      },
+      "evidence": {
+        "has_terminal_cancel_or_monotonic_deadline": null,
+        "has_exact_packet_scope_binding": true,
+        "excludes_cert_renewal": true,
+        "distinguishes_governance_update_semantics": null,
+        "has_cutoff_bit_if_no_old_birth": true
+      },
+      "escrow": {
+        "escrow_E": 80,
+        "accounted_A": 0,
+        "already_refunded_R": 0,
+        "observed_support_S": [0, 80],
+        "own_share_m": 80,
+        "other_claims_L": 500,
+        "protection_capital_K": 0,
+        "silent_middle_early_settle": false,
+        "lp_early_reclaim_before_replacement": false,
+        "non_burn_without_replacement": false,
+        "revisited_pool_alias": false
+      },
+      "expected_verdict": "UNDETERMINED",
+      "expected_max_release": 0
+    }
+  ]
+}
